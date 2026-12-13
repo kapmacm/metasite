@@ -4,15 +4,319 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MetaShop</title>
-    <!-- Подключение стилей -->
-    <link rel="stylesheet" href="/style.css">
+    <!-- Стили встроены прямо сюда, чтобы Vercel точно их не потерял -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap');
+
+        :root {
+            --bg-color: #050505;
+            --text-color: #ffffff;
+            --card-bg: #000000;
+            --border-color: #ffffff;
+            --text-muted: #a0a0a0;
+            --star-gold: #ffd700;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 20px 80px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Верхняя панель */
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            padding: 10px 0;
+        }
+
+        .author-text {
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .top-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            background-color: #111;
+        }
+
+        .top-avatar:active { transform: scale(0.9); }
+
+        /* Логотип */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .logo-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+            background-color: #111;
+        }
+
+        .project-name {
+            font-size: 2.4rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .bio-text {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 40px;
+            max-width: 650px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .main-btn {
+            display: inline-block;
+            background-color: #000000;
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 16px 55px;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+
+        .main-btn:active {
+            transform: scale(0.94);
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .doc-link {
+            background-color: var(--card-bg);
+            padding: 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            transition: all 0.15s ease;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .doc-link:active { transform: scale(0.94); }
+
+        /* Модальное окно профиля */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active { display: flex; opacity: 1; }
+
+        .modal-content {
+            background-color: #000;
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .profile-nick {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .profile-username {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .btn-reviews {
+            display: block;
+            width: 100%;
+            background: #000;
+            color: #fff;
+            border: 2px solid var(--border-color);
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Кнопка музыки */
+        .music-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background-color: #000;
+            border: 2px solid var(--border-color);
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .music-btn svg { width: 24px; height: 24px; }
+
+        /* Страница отзывов */
+        .reviews-page { display: none; width: 100%; flex-direction: column; align-items: center; }
+        .reviews-page.active { display: flex; }
+
+        .btn-leave-review {
+            width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color);
+            padding: 15px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 30px;
+        }
+
+        .review-form {
+            display: none; width: 100%; background: #000; border: 2px solid var(--border-color);
+            border-radius: 16px; padding: 20px; margin-bottom: 30px; flex-direction: column; gap: 15px;
+        }
+        .review-form.active { display: flex; }
+
+        .stars-selector { display: flex; justify-content: center; gap: 10px; font-size: 2rem; cursor: pointer; }
+        .star { color: #333; transition: 0.2s; }
+        .star.active { color: var(--star-gold); }
+
+        .review-form textarea {
+            width: 100%; background: #111; border: 1px solid #333; color: #fff;
+            border-radius: 10px; padding: 12px; font-family: inherit; resize: none; outline: none;
+        }
+
+        .nick-toggle { display: flex; gap: 10px; margin-bottom: 5px; }
+        .toggle-btn {
+            flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #333;
+            background: #111; color: #666; cursor: pointer; transition: 0.2s; font-weight: 600;
+        }
+        .toggle-btn.active { border-color: #fff; color: #fff; background: #000; }
+
+        .nick-input {
+            width: 100%; background: #111; border: 1px solid #333; color: #fff;
+            border-radius: 10px; padding: 12px; font-family: inherit; outline: none;
+        }
+        .nick-input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-submit {
+            width: 100%; padding: 15px; border-radius: 12px; border: 2px solid #333;
+            background: #000; color: #666; font-size: 1rem; font-weight: 600;
+            cursor: not-allowed; transition: 0.2s;
+        }
+        .btn-submit.active { border-color: #fff; color: #fff; cursor: pointer; }
+
+        .reviews-list { width: 100%; display: flex; flex-direction: column; gap: 15px; }
+
+        .review-card {
+            background: #000; border: 2px solid var(--border-color);
+            border-radius: 16px; padding: 20px; text-align: left;
+        }
+        .review-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: center; }
+        .review-author { font-weight: 800; font-size: 0.9rem; }
+        .review-stars { color: var(--star-gold); font-size: 1.1rem; letter-spacing: 2px; }
+        .review-text { color: var(--text-muted); font-size: 0.95rem; }
+
+        .back-btn {
+            display: inline-flex; align-items: center; background: transparent; color: var(--text-muted);
+            padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;
+            border: 2px solid #333; transition: all 0.15s ease; margin-bottom: 20px; align-self: flex-start;
+        }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .project-name { font-size: 1.8rem; }
+            .logo-img { width: 100px; height: 100px; }
+            .main-btn { padding: 14px 40px; font-size: 1.1rem; }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- Модальное окно профиля автора -->
     <div class="modal-overlay" id="profileModal">
         <div class="modal-content">
-            <!-- Аватарка в профиле -->
             <img src="/avatar.png" alt="Author" class="profile-avatar" onerror="this.src='/logo.png'">
             <div class="profile-nick">мотя metabase</div>
             <a href="https://t.me/cykameta" target="_blank" class="profile-username">@cykameta</a>
@@ -21,13 +325,11 @@
     </div>
 
     <div class="container">
-        <!-- Верхняя панель (Автор + Аватарка) -->
         <div class="top-bar" id="topBar">
             <span class="author-text">АВТОР</span>
             <img src="/avatar.png" alt="Author" class="top-avatar" onclick="openProfile()" onerror="this.src='/logo.png'">
         </div>
 
-        <!-- Главный контент -->
         <div id="mainContent" style="width:100%; display:flex; flex-direction:column; align-items:center;">
             <div class="logo-container">
                 <img src="/logo.png" alt="MetaShop Logo" class="logo-img" onerror="this.style.display='none'">
@@ -40,7 +342,6 @@
 
             <a href="https://t.me/metashoping_bot" class="main-btn" target="_blank">Открыть бота</a>
 
-            <!-- Ссылки на документы -->
             <div class="links-grid">
                 <a href="/privacy.html" class="doc-link">Политика конфиденциальности</a>
                 <a href="/terms.html" class="doc-link">Пользовательское соглашение</a>
@@ -48,10 +349,8 @@
             </div>
         </div>
 
-        <!-- Страница отзывов (скрыта по умолчанию) -->
         <div class="reviews-page" id="reviewsPage">
             <button class="back-btn" onclick="closeReviews()" style="margin-bottom:20px;">← На главную</button>
-            
             <button class="btn-leave-review" onclick="toggleReviewForm()">оставить отзыв</button>
 
             <div class="review-form" id="reviewForm">
@@ -62,25 +361,19 @@
                     <span class="star" onclick="setStars(4)">★</span>
                     <span class="star" onclick="setStars(5)">★</span>
                 </div>
-                
                 <div class="nick-toggle">
                     <button class="toggle-btn active" id="btnAnon" onclick="setNickMode('anon')">анонимный</button>
                     <button class="toggle-btn" id="btnCustom" onclick="setNickMode('custom')">свой ник</button>
                 </div>
                 <input type="text" id="nickInput" class="nick-input" placeholder="добавьте ваш ник" disabled>
-                
                 <textarea id="reviewDesc" rows="4" placeholder="добавьте описание" oninput="checkForm()"></textarea>
-                
                 <button class="btn-submit" id="submitBtn" onclick="submitReview()" disabled>отправить</button>
             </div>
 
-            <div class="reviews-list" id="reviewsList">
-                <!-- Сюда будут загружаться отзывы из базы данных -->
-            </div>
+            <div class="reviews-list" id="reviewsList"></div>
         </div>
     </div>
 
-    <!-- Кнопка управления музыкой -->
     <button class="music-btn" id="musicBtn" title="Включить/выключить музыку">
         <svg id="musicIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -89,12 +382,123 @@
         </svg>
     </button>
 
-    <!-- Аудио файл (лежит в корне) -->
     <audio id="bgMusic" loop>
         <source src="/cachalot.mp3" type="audio/mpeg">
     </audio>
 
-    <!-- Подключение скриптов -->
-    <script src="/script.js"></script>
+    <!-- Скрипты тоже перенесем внутрь, чтобы они точно работали -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Музыка
+            const music = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicBtn');
+            const icon = document.getElementById('musicIcon');
+            let isPlaying = false, fadeInterval;
+            const MAX_VOLUME = 0.3, FADE_STEP = 30, VOLUME_STEP = MAX_VOLUME / (2000 / FADE_STEP);
+            const iconPlay = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`;
+            const iconMute = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
+            icon.innerHTML = iconMute;
+
+            function fadeIn() {
+                clearInterval(fadeInterval); music.volume = 0;
+                music.play().then(() => {
+                    fadeInterval = setInterval(() => {
+                        if (music.volume < MAX_VOLUME - VOLUME_STEP) music.volume += VOLUME_STEP;
+                        else { music.volume = MAX_VOLUME; clearInterval(fadeInterval); }
+                    }, FADE_STEP);
+                }).catch(e => console.log(e));
+            }
+            function fadeOut() {
+                clearInterval(fadeInterval); music.pause();
+                fadeInterval = setInterval(() => {
+                    if (music.volume > VOLUME_STEP) music.volume -= VOLUME_STEP;
+                    else { music.volume = 0; clearInterval(fadeInterval); }
+                }, FADE_STEP);
+            }
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (isPlaying) { fadeOut(); icon.innerHTML = iconMute; }
+                else { fadeIn(); icon.innerHTML = iconPlay; }
+                isPlaying = !isPlaying;
+            });
+
+            // Профиль
+            const profileModal = document.getElementById('profileModal');
+            window.openProfile = () => profileModal.classList.add('active');
+            profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.classList.remove('active'); });
+
+            // Отзывы
+            let currentStars = 0, isCustomNick = false;
+            const reviewsPage = document.getElementById('reviewsPage'), mainContent = document.getElementById('mainContent');
+            const topBar = document.getElementById('topBar'), reviewForm = document.getElementById('reviewForm');
+            const reviewDesc = document.getElementById('reviewDesc'), nickInput = document.getElementById('nickInput');
+            const submitBtn = document.getElementById('submitBtn'), btnAnon = document.getElementById('btnAnon');
+            const btnCustom = document.getElementById('btnCustom'), reviewsList = document.getElementById('reviewsList');
+
+            async function loadReviews() {
+                reviewsList.innerHTML = '<p style="text-align:center; color:#666;">Загрузка...</p>';
+                try {
+                    const res = await fetch('/api/reviews');
+                    const reviews = await res.json();
+                    reviewsList.innerHTML = reviews.length === 0 ? '<p style="text-align:center; color:#666;">Нет отзывов.</p>' : '';
+                    reviews.forEach(r => {
+                        const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+                        reviewsList.innerHTML += `
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <span class="review-author">${r.author}</span>
+                                    <span class="review-stars">${stars}</span>
+                                </div>
+                                <div class="review-text">${r.text}</div>
+                            </div>`;
+                    });
+                } catch (e) { reviewsList.innerHTML = '<p style="color:red;">Ошибка загрузки</p>'; }
+            }
+
+            window.openReviews = () => {
+                profileModal.classList.remove('active'); mainContent.style.display = 'none';
+                topBar.style.display = 'none'; reviewsPage.classList.add('active');
+                window.scrollTo(0, 0); loadReviews();
+            };
+            window.closeReviews = () => {
+                reviewsPage.classList.remove('active'); mainContent.style.display = 'flex';
+                topBar.style.display = 'flex'; window.scrollTo(0, 0);
+            };
+            window.toggleReviewForm = () => reviewForm.classList.toggle('active');
+            window.setStars = (n) => {
+                currentStars = n;
+                document.querySelectorAll('.star').forEach((s, i) => { if (i < n) s.classList.add('active'); else s.classList.remove('active'); });
+                checkForm();
+            };
+            window.setNickMode = (mode) => {
+                if (mode === 'anon') {
+                    isCustomNick = false; btnAnon.classList.add('active'); btnCustom.classList.remove('active');
+                    nickInput.disabled = true; nickInput.value = '';
+                } else {
+                    isCustomNick = true; btnCustom.classList.add('active'); btnAnon.classList.remove('active');
+                    nickInput.disabled = false; nickInput.focus();
+                }
+                checkForm();
+            };
+            window.checkForm = () => {
+                const ok = currentStars > 0 && reviewDesc.value.trim().length > 0 && (isCustomNick ? nickInput.value.trim().length > 0 : true);
+                if (ok) { submitBtn.classList.add('active'); submitBtn.disabled = false; }
+                else { submitBtn.classList.remove('active'); submitBtn.disabled = true; }
+            };
+            window.submitReview = async () => {
+                if (submitBtn.disabled) return;
+                submitBtn.innerHTML = 'Отправка...'; submitBtn.disabled = true;
+                const author = isCustomNick ? nickInput.value.trim() : "аноним";
+                const newReview = { author, stars: currentStars, text: reviewDesc.value.trim(), date: new Date().toLocaleDateString('ru-RU') };
+                try {
+                    await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newReview) });
+                    reviewForm.classList.remove('active'); currentStars = 0;
+                    document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+                    reviewDesc.value = ''; setNickMode('anon'); await loadReviews();
+                } catch (e) { alert('Ошибка'); }
+                finally { submitBtn.innerHTML = 'отправить'; checkForm(); }
+            };
+        });
+    </script>
 </body>
 </html>
