@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MetaShop</title>
-    <link rel="stylesheet" href="style.css">
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+
     <!-- Модальное окно профиля автора -->
     <div class="modal-overlay" id="profileModal">
         <div class="modal-content">
-            <img src="avatar.png" alt="Author" class="profile-avatar" onerror="this.src='logo.png'">
+            <!-- Аватарка в профиле -->
+            <img src="/avatar.png" alt="Author" class="profile-avatar" onerror="this.src='/logo.png'">
             <div class="profile-nick">мотя metabase</div>
             <a href="https://t.me/cykameta" target="_blank" class="profile-username">@cykameta</a>
             <button class="btn-reviews" onclick="openReviews()">отзывы</button>
@@ -18,16 +21,16 @@
     </div>
 
     <div class="container">
-        <!-- Верхняя панель -->
+        <!-- Верхняя панель (Автор + Аватарка) -->
         <div class="top-bar" id="topBar">
             <span class="author-text">АВТОР</span>
-            <img src="avatar.png" alt="Author" class="top-avatar" onclick="openProfile()" onerror="this.src='logo.png'">
+            <img src="/avatar.png" alt="Author" class="top-avatar" onclick="openProfile()" onerror="this.src='/logo.png'">
         </div>
 
         <!-- Главный контент -->
         <div id="mainContent" style="width:100%; display:flex; flex-direction:column; align-items:center;">
             <div class="logo-container">
-                <img src="logo.png" alt="MetaShop Logo" class="logo-img" onerror="this.style.display='none'">
+                <img src="/logo.png" alt="MetaShop Logo" class="logo-img" onerror="this.style.display='none'">
                 <h1 class="project-name">MetaShop</h1>
             </div>
 
@@ -37,10 +40,11 @@
 
             <a href="https://t.me/metashoping_bot" class="main-btn" target="_blank">Открыть бота</a>
 
+            <!-- Ссылки на документы -->
             <div class="links-grid">
-                <a href="privacy.html" class="doc-link">Политика конфиденциальности</a>
-                <a href="terms.html" class="doc-link">Пользовательское соглашение</a>
-                <a href="market-rules.html" class="doc-link">Условия рынка</a>
+                <a href="/privacy.html" class="doc-link">Политика конфиденциальности</a>
+                <a href="/terms.html" class="doc-link">Пользовательское соглашение</a>
+                <a href="/market-rules.html" class="doc-link">Условия рынка</a>
             </div>
         </div>
 
@@ -71,12 +75,12 @@
             </div>
 
             <div class="reviews-list" id="reviewsList">
-                <!-- Сюда будут добавляться отзывы -->
+                <!-- Сюда будут загружаться отзывы из базы данных -->
             </div>
         </div>
     </div>
 
-    <!-- Кнопка музыки -->
+    <!-- Кнопка управления музыкой -->
     <button class="music-btn" id="musicBtn" title="Включить/выключить музыку">
         <svg id="musicIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -85,10 +89,12 @@
         </svg>
     </button>
 
+    <!-- Аудио файл (лежит в корне) -->
     <audio id="bgMusic" loop>
-        <source src="cachalot.mp3" type="audio/mpeg">
+        <source src="/cachalot.mp3" type="audio/mpeg">
     </audio>
 
-    <script src="script.js"></script>
+    <!-- Подключение скриптов -->
+    <script src="/script.js"></script>
 </body>
-              </html>
+</html>
