@@ -1,0 +1,12 @@
+{
+  "buildCommand": "echo 'Skip build'",
+  "outputDirectory": ".",
+  "framework": null,
+  "rewrites": [
+    { "source": "/style.css", "destination": "/style.css" },
+    { "source": "/script.js", "destination": "/script.js" },
+    { "source": "/logo.png", "destination": "/logo.png" },
+    { "source": "/avatar.png", "destination": "/avatar.png" },
+    { "source": "/cachalot.mp3", "destination": "/cachalot.mp3" }
+  ]
+}
