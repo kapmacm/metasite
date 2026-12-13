@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetaShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Модальное окно профиля автора -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-content">
+            <img src="avatar.png" alt="Author" class="profile-avatar" onerror="this.src='logo.png'">
+            <div class="profile-nick">мотя metabase</div>
+            <a href="https://t.me/cykameta" target="_blank" class="profile-username">@cykameta</a>
+            <button class="btn-reviews" onclick="openReviews()">отзывы</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Верхняя панель -->
+        <div class="top-bar" id="topBar">
+            <span class="author-text">АВТОР</span>
+            <img src="avatar.png" alt="Author" class="top-avatar" onclick="openProfile()" onerror="this.src='logo.png'">
+        </div>
+
+        <!-- Главный контент -->
+        <div id="mainContent" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+            <div class="logo-container">
+                <img src="logo.png" alt="MetaShop Logo" class="logo-img" onerror="this.style.display='none'">
+                <h1 class="project-name">MetaShop</h1>
+            </div>
+
+            <p class="bio-text">
+                MetaShop - магазин для покупки Telegram аккаунтов с хорошей отлегой, без спамблока а самое главное - по низкой цене.
+            </p>
+
+            <a href="https://t.me/metashoping_bot" class="main-btn" target="_blank">Открыть бота</a>
+
+            <div class="links-grid">
+                <a href="privacy.html" class="doc-link">Политика конфиденциальности</a>
+                <a href="terms.html" class="doc-link">Пользовательское соглашение</a>
+                <a href="market-rules.html" class="doc-link">Условия рынка</a>
+            </div>
+        </div>
+
+        <!-- Страница отзывов (скрыта по умолчанию) -->
+        <div class="reviews-page" id="reviewsPage">
+            <button class="back-btn" onclick="closeReviews()" style="margin-bottom:20px;">← На главную</button>
+            
+            <button class="btn-leave-review" onclick="toggleReviewForm()">оставить отзыв</button>
+
+            <div class="review-form" id="reviewForm">
+                <div class="stars-selector" id="starSelector">
+                    <span class="star" onclick="setStars(1)">★</span>
+                    <span class="star" onclick="setStars(2)">★</span>
+                    <span class="star" onclick="setStars(3)">★</span>
+                    <span class="star" onclick="setStars(4)">★</span>
+                    <span class="star" onclick="setStars(5)">★</span>
+                </div>
+                
+                <div class="nick-toggle">
+                    <button class="toggle-btn active" id="btnAnon" onclick="setNickMode('anon')">анонимный</button>
+                    <button class="toggle-btn" id="btnCustom" onclick="setNickMode('custom')">свой ник</button>
+                </div>
+                <input type="text" id="nickInput" class="nick-input" placeholder="добавьте ваш ник" disabled>
+                
+                <textarea id="reviewDesc" rows="4" placeholder="добавьте описание" oninput="checkForm()"></textarea>
+                
+                <button class="btn-submit" id="submitBtn" onclick="submitReview()" disabled>отправить</button>
+            </div>
+
+            <div class="reviews-list" id="reviewsList">
+                <!-- Сюда будут добавляться отзывы -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка музыки -->
+    <button class="music-btn" id="musicBtn" title="Включить/выключить музыку">
+        <svg id="musicIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+    </button>
+
+    <audio id="bgMusic" loop>
+        <source src="cachalot.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+              </html>
