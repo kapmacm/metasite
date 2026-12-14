@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MetaShop</title>
-    <!-- Стили встроены прямо сюда, чтобы Vercel точно их не потерял -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap');
 
@@ -15,293 +15,106 @@
             --border-color: #ffffff;
             --text-muted: #a0a0a0;
             --star-gold: #ffd700;
+            --tg-blue: #229ED9;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 70%); z-index: -1; pointer-events: none; }
 
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px 20px 80px 20px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-        }
-
-        /* Верхняя панель */
-        .top-bar {
-            width: 100%;
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 40px;
-            padding: 10px 0;
-        }
-
-        .author-text {
-            font-weight: 800;
-            font-size: 1.1rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .top-avatar {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            border: 2px solid var(--border-color);
-            object-fit: cover;
-            cursor: pointer;
-            transition: transform 0.2s ease;
-            background-color: #111;
-        }
-
+        .container { max-width: 800px; margin: 0 auto; padding: 20px 20px 180px 20px; flex: 1; display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .top-bar { width: 100%; display: flex; justify-content: flex-start; align-items: center; gap: 15px; margin-bottom: 40px; padding: 10px 0; }
+        .author-text { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+        .top-avatar { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--border-color); object-fit: cover; cursor: pointer; transition: transform 0.2s ease; background-color: #111; }
         .top-avatar:active { transform: scale(0.9); }
 
-        /* Логотип */
-        .logo-container {
-            text-align: center;
-            margin-bottom: 25px;
-            animation: fadeInDown 0.8s ease-out;
-        }
+        .logo-container { text-align: center; margin-bottom: 25px; animation: fadeInDown 0.8s ease-out; }
+        .logo-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-color); box-shadow: 0 0 25px rgba(255, 255, 255, 0.1); margin-bottom: 20px; background-color: #111; }
+        .project-name { font-size: 2.4rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+        .bio-text { text-align: center; color: var(--text-muted); font-size: 1rem; margin-bottom: 40px; max-width: 650px; }
 
-        .logo-img {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--border-color);
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
-            margin-bottom: 20px;
-            background-color: #111;
-        }
+        .main-btn { display: inline-block; background-color: #000000; color: #ffffff; font-size: 1.2rem; font-weight: 600; padding: 16px 55px; border: 2px solid var(--border-color); border-radius: 50px; text-decoration: none; cursor: pointer; transition: all 0.15s ease; margin-bottom: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
+        .main-btn:active { transform: scale(0.94); }
 
-        .project-name {
-            font-size: 2.4rem;
-            font-weight: 800;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        .bio-text {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin-bottom: 40px;
-            max-width: 650px;
-            animation: fadeInUp 0.8s ease-out 0.2s both;
-        }
-
-        .main-btn {
-            display: inline-block;
-            background-color: #000000;
-            color: #ffffff;
-            font-size: 1.2rem;
-            font-weight: 600;
-            padding: 16px 55px;
-            border: 2px solid var(--border-color);
-            border-radius: 50px;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            margin-bottom: 40px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
-        }
-
-        .main-btn:active {
-            transform: scale(0.94);
-            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
-        }
-
-        .links-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-            width: 100%;
-            max-width: 700px;
-        }
-
-        .doc-link {
-            background-color: var(--card-bg);
-            padding: 16px;
-            border-radius: 12px;
-            text-decoration: none;
-            color: var(--text-color);
-            border: 2px solid var(--border-color);
-            transition: all 0.15s ease;
-            text-align: center;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
+        .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; width: 100%; max-width: 700px; }
+        .doc-link { background-color: var(--card-bg); padding: 16px; border-radius: 12px; text-decoration: none; color: var(--text-color); border: 2px solid var(--border-color); transition: all 0.15s ease; text-align: center; font-weight: 600; font-size: 0.9rem; }
         .doc-link:active { transform: scale(0.94); }
 
-        /* Модальное окно профиля */
-        .modal-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(5px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-            padding: 20px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background-color: #000; border: 2px solid var(--border-color); border-radius: 20px; padding: 30px 20px; width: 100%; max-width: 400px; text-align: center; }
+        .profile-avatar { width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--border-color); margin-bottom: 15px; object-fit: cover; }
+        .profile-nick { font-size: 1.3rem; font-weight: 800; margin-bottom: 5px; }
+        .profile-username { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-decoration: none; display: inline-block; margin-bottom: 25px; }
+        .btn-reviews { display: block; width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 12px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; }
 
-        .modal-overlay.active { display: flex; opacity: 1; }
-
-        .modal-content {
-            background-color: #000;
-            border: 2px solid var(--border-color);
-            border-radius: 20px;
-            padding: 30px 20px;
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-        }
-
-        .profile-avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 2px solid var(--border-color);
-            margin-bottom: 15px;
-            object-fit: cover;
-        }
-
-        .profile-nick {
-            font-size: 1.3rem;
-            font-weight: 800;
-            margin-bottom: 5px;
-        }
-
-        .profile-username {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-decoration: none;
-            display: inline-block;
-            margin-bottom: 25px;
-        }
-
-        .btn-reviews {
-            display: block;
-            width: 100%;
-            background: #000;
-            color: #fff;
-            border: 2px solid var(--border-color);
-            padding: 12px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
-        /* Кнопка музыки */
-        .music-btn {
-            position: fixed;
-            bottom: 25px;
-            right: 25px;
-            width: 55px;
-            height: 55px;
-            border-radius: 50%;
-            background-color: #000;
-            border: 2px solid var(--border-color);
-            color: var(--text-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 100;
-        }
-
-        .music-btn svg { width: 24px; height: 24px; }
-
-        /* Страница отзывов */
         .reviews-page { display: none; width: 100%; flex-direction: column; align-items: center; }
         .reviews-page.active { display: flex; }
+        .btn-leave-review { width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 15px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 30px; }
 
-        .btn-leave-review {
-            width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color);
-            padding: 15px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 30px;
-        }
-
-        .review-form {
-            display: none; width: 100%; background: #000; border: 2px solid var(--border-color);
-            border-radius: 16px; padding: 20px; margin-bottom: 30px; flex-direction: column; gap: 15px;
-        }
+        .review-form { display: none; width: 100%; background: #000; border: 2px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 30px; flex-direction: column; gap: 15px; }
         .review-form.active { display: flex; }
-
         .stars-selector { display: flex; justify-content: center; gap: 10px; font-size: 2rem; cursor: pointer; }
         .star { color: #333; transition: 0.2s; }
         .star.active { color: var(--star-gold); }
-
-        .review-form textarea {
-            width: 100%; background: #111; border: 1px solid #333; color: #fff;
-            border-radius: 10px; padding: 12px; font-family: inherit; resize: none; outline: none;
-        }
-
+        .review-form textarea { width: 100%; background: #111; border: 1px solid #333; color: #fff; border-radius: 10px; padding: 12px; font-family: inherit; resize: none; outline: none; }
         .nick-toggle { display: flex; gap: 10px; margin-bottom: 5px; }
-        .toggle-btn {
-            flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #333;
-            background: #111; color: #666; cursor: pointer; transition: 0.2s; font-weight: 600;
-        }
+        .toggle-btn { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid #333; background: #111; color: #666; cursor: pointer; transition: 0.2s; font-weight: 600; }
         .toggle-btn.active { border-color: #fff; color: #fff; background: #000; }
-
-        .nick-input {
-            width: 100%; background: #111; border: 1px solid #333; color: #fff;
-            border-radius: 10px; padding: 12px; font-family: inherit; outline: none;
-        }
+        .nick-input { width: 100%; background: #111; border: 1px solid #333; color: #fff; border-radius: 10px; padding: 12px; font-family: inherit; outline: none; }
         .nick-input:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        .btn-submit {
-            width: 100%; padding: 15px; border-radius: 12px; border: 2px solid #333;
-            background: #000; color: #666; font-size: 1rem; font-weight: 600;
-            cursor: not-allowed; transition: 0.2s;
-        }
+        .btn-submit { width: 100%; padding: 15px; border-radius: 12px; border: 2px solid #333; background: #000; color: #666; font-size: 1rem; font-weight: 600; cursor: not-allowed; transition: 0.2s; }
         .btn-submit.active { border-color: #fff; color: #fff; cursor: pointer; }
 
         .reviews-list { width: 100%; display: flex; flex-direction: column; gap: 15px; }
-
-        .review-card {
-            background: #000; border: 2px solid var(--border-color);
-            border-radius: 16px; padding: 20px; text-align: left;
-        }
-        .review-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: center; }
+        .review-card { background: #000; border: 2px solid var(--border-color); border-radius: 16px; padding: 20px; text-align: left; position: relative; }
+        .review-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: center; gap: 10px; }
+        .review-author-wrap { display: flex; align-items: center; gap: 10px; }
+        .review-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #fff; }
         .review-author { font-weight: 800; font-size: 0.9rem; }
+        .review-author a { color: #fff; text-decoration: none; }
+        .review-author a:hover { text-decoration: underline; }
         .review-stars { color: var(--star-gold); font-size: 1.1rem; letter-spacing: 2px; }
-        .review-text { color: var(--text-muted); font-size: 0.95rem; }
+        .review-text { color: var(--text-muted); font-size: 0.95rem; margin-top: 8px; }
 
-        .back-btn {
-            display: inline-flex; align-items: center; background: transparent; color: var(--text-muted);
-            padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600;
-            border: 2px solid #333; transition: all 0.15s ease; margin-bottom: 20px; align-self: flex-start;
+        .review-delete {
+            position: absolute;
+            top: 10px; right: 10px;
+            background: #ff2a2a; color: #fff;
+            border: none; border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.75rem; font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+            display: none;
         }
+        .review-delete.visible { display: block; }
+        .review-delete:hover { background: #ff0000; transform: scale(1.05); }
+        .review-delete:active { transform: scale(0.95); }
+
+        .back-btn { display: inline-flex; align-items: center; background: transparent; color: var(--text-muted); padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 2px solid #333; transition: all 0.15s ease; margin-bottom: 20px; align-self: flex-start; }
+
+        .auth-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(15px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
+        .auth-overlay.active { display: flex; }
+        .auth-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--tg-blue); color: #fff; border: none; padding: 16px 32px; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 8px 30px rgba(34, 158, 217, 0.4); }
+        .auth-btn:active { transform: scale(0.95); }
+        .auth-btn svg { width: 26px; height: 26px; }
+
+        .player { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 420px; background: rgba(15, 15, 15, 0.92); backdrop-filter: blur(10px); border: 1px solid #333; border-radius: 18px; padding: 12px 15px; display: flex; align-items: center; gap: 12px; z-index: 200; box-shadow: 0 8px 30px rgba(0,0,0,0.7); }
+        .player-art { width: 52px; height: 52px; border-radius: 10px; background: linear-gradient(135deg, #111, #333); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; overflow: hidden; border: 1px solid #444; }
+        .player-art img { width: 100%; height: 100%; object-fit: cover; }
+        .player-info { flex: 1; min-width: 0; }
+        .player-title { font-weight: 800; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .player-artist { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+        .player-controls { display: flex; align-items: center; gap: 8px; }
+        .yt-play-btn { width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #000; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s ease; }
+        .yt-play-btn:hover { transform: scale(1.1); }
+        .yt-play-btn:active { transform: scale(0.9); }
+        .yt-play-btn svg { width: 18px; height: 18px; }
+        .player-progress-wrap { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 6px; }
+        .player-progress { flex: 1; height: 4px; background: #333; border-radius: 2px; position: relative; cursor: pointer; }
+        .player-progress-fill { height: 100%; background: linear-gradient(90deg, #fff, #aaa); border-radius: 2px; width: 0%; transition: width 0.1s linear; position: relative; }
+        .player-progress-fill::after { content: ''; position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 10px; height: 10px; background: #fff; border-radius: 50%; box-shadow: 0 0 8px rgba(255,255,255,0.6); }
+        .player-time { font-size: 0.7rem; color: #888; font-variant-numeric: tabular-nums; }
 
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -310,11 +123,13 @@
             .project-name { font-size: 1.8rem; }
             .logo-img { width: 100px; height: 100px; }
             .main-btn { padding: 14px 40px; font-size: 1.1rem; }
+            .player { max-width: none; left: 15px; right: 15px; transform: none; width: auto; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Модалка профиля автора -->
     <div class="modal-overlay" id="profileModal">
         <div class="modal-content">
             <img src="/avatar.png" alt="Author" class="profile-avatar" onerror="this.src='/logo.png'">
@@ -322,6 +137,14 @@
             <a href="https://t.me/cykameta" target="_blank" class="profile-username">@cykameta</a>
             <button class="btn-reviews" onclick="openReviews()">отзывы</button>
         </div>
+    </div>
+
+    <!-- Блюр входа через Telegram -->
+    <div class="auth-overlay" id="authOverlay">
+        <button class="auth-btn" onclick="loginWithTelegram()">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            войти с Telegram
+        </button>
     </div>
 
     <div class="container">
@@ -350,8 +173,8 @@
         </div>
 
         <div class="reviews-page" id="reviewsPage">
-            <button class="back-btn" onclick="closeReviews()" style="margin-bottom:20px;">← На главную</button>
-            <button class="btn-leave-review" onclick="toggleReviewForm()">оставить отзыв</button>
+            <button class="back-btn" onclick="closeReviews()">← На главную</button>
+            <button class="btn-leave-review" onclick="startLeaveReview()">оставить отзыв</button>
 
             <div class="review-form" id="reviewForm">
                 <div class="stars-selector" id="starSelector">
@@ -374,131 +197,231 @@
         </div>
     </div>
 
-    <button class="music-btn" id="musicBtn" title="Включить/выключить музыку">
-        <svg id="musicIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <line x1="23" y1="9" x2="17" y2="15"></line>
-            <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-    </button>
+    <!-- Плеер -->
+    <div class="player">
+        <div class="player-art">
+            <img src="/cachalot.jpg" alt="" onerror="this.style.display='none'; this.parentElement.textContent='🎵'">
+        </div>
+        <div class="player-info">
+            <div class="player-title">cachalot</div>
+            <div class="player-artist">ONDA ANDAR</div>
+            <div class="player-progress-wrap">
+                <span class="player-time" id="curTime">0:00</span>
+                <div class="player-progress" id="progressBar">
+                    <div class="player-progress-fill" id="progressFill"></div>
+                </div>
+                <span class="player-time" id="durTime">0:00</span>
+            </div>
+        </div>
+        <div class="player-controls">
+            <button class="yt-play-btn" id="playBtn">
+                <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+        </div>
+    </div>
 
-    <audio id="bgMusic" loop>
-        <source src="/cachalot.mp3" type="audio/mpeg">
-    </audio>
+    <audio id="bgMusic" src="/cachalot.mp3" loop preload="metadata"></audio>
 
-    <!-- Скрипты тоже перенесем внутрь, чтобы они точно работали -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Музыка
-            const music = document.getElementById('bgMusic');
-            const btn = document.getElementById('musicBtn');
-            const icon = document.getElementById('musicIcon');
-            let isPlaying = false, fadeInterval;
-            const MAX_VOLUME = 0.3, FADE_STEP = 30, VOLUME_STEP = MAX_VOLUME / (2000 / FADE_STEP);
-            const iconPlay = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`;
-            const iconMute = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`;
-            icon.innerHTML = iconMute;
+        // ============== TELEGRAM ==============
+        const tg = window.Telegram?.WebApp;
+        if (tg) { tg.ready(); tg.expand(); }
 
-            function fadeIn() {
-                clearInterval(fadeInterval); music.volume = 0;
-                music.play().then(() => {
-                    fadeInterval = setInterval(() => {
-                        if (music.volume < MAX_VOLUME - VOLUME_STEP) music.volume += VOLUME_STEP;
-                        else { music.volume = MAX_VOLUME; clearInterval(fadeInterval); }
-                    }, FADE_STEP);
-                }).catch(e => console.log(e));
+        // ============== ПЛЕЕР ==============
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const curTime = document.getElementById('curTime');
+        const durTime = document.getElementById('durTime');
+        const ICON_PLAY = `<path d="M8 5v14l11-7z"/>`;
+        const ICON_PAUSE = `<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>`;
+        let fadeInterval;
+
+        function fmt(t) { if (!isFinite(t)) return "0:00"; const m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ":" + (s < 10 ? "0" : "") + s; }
+        function fadeIn() {
+            clearInterval(fadeInterval); audio.volume = 0;
+            audio.play().then(() => {
+                fadeInterval = setInterval(() => { if (audio.volume < 0.29) audio.volume = Math.min(0.3, audio.volume + 0.02); else clearInterval(fadeInterval); }, 50);
+            }).catch(e => console.log(e));
+            playIcon.innerHTML = ICON_PAUSE;
+        }
+        function fadeOut() { clearInterval(fadeInterval); audio.pause(); audio.volume = 0; playIcon.innerHTML = ICON_PLAY; }
+        playBtn.addEventListener('click', () => { if (audio.paused) fadeIn(); else fadeOut(); });
+        audio.addEventListener('loadedmetadata', () => { durTime.textContent = fmt(audio.duration); });
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const pct = (audio.currentTime / audio.duration) * 100;
+                progressFill.style.width = pct + "%";
+                curTime.textContent = fmt(audio.currentTime);
             }
-            function fadeOut() {
-                clearInterval(fadeInterval); music.pause();
-                fadeInterval = setInterval(() => {
-                    if (music.volume > VOLUME_STEP) music.volume -= VOLUME_STEP;
-                    else { music.volume = 0; clearInterval(fadeInterval); }
-                }, FADE_STEP);
-            }
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                if (isPlaying) { fadeOut(); icon.innerHTML = iconMute; }
-                else { fadeIn(); icon.innerHTML = iconPlay; }
-                isPlaying = !isPlaying;
-            });
-
-            // Профиль
-            const profileModal = document.getElementById('profileModal');
-            window.openProfile = () => profileModal.classList.add('active');
-            profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.classList.remove('active'); });
-
-            // Отзывы
-            let currentStars = 0, isCustomNick = false;
-            const reviewsPage = document.getElementById('reviewsPage'), mainContent = document.getElementById('mainContent');
-            const topBar = document.getElementById('topBar'), reviewForm = document.getElementById('reviewForm');
-            const reviewDesc = document.getElementById('reviewDesc'), nickInput = document.getElementById('nickInput');
-            const submitBtn = document.getElementById('submitBtn'), btnAnon = document.getElementById('btnAnon');
-            const btnCustom = document.getElementById('btnCustom'), reviewsList = document.getElementById('reviewsList');
-
-            async function loadReviews() {
-                reviewsList.innerHTML = '<p style="text-align:center; color:#666;">Загрузка...</p>';
-                try {
-                    const res = await fetch('/api/reviews');
-                    const reviews = await res.json();
-                    reviewsList.innerHTML = reviews.length === 0 ? '<p style="text-align:center; color:#666;">Нет отзывов.</p>' : '';
-                    reviews.forEach(r => {
-                        const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
-                        reviewsList.innerHTML += `
-                            <div class="review-card">
-                                <div class="review-header">
-                                    <span class="review-author">${r.author}</span>
-                                    <span class="review-stars">${stars}</span>
-                                </div>
-                                <div class="review-text">${r.text}</div>
-                            </div>`;
-                    });
-                } catch (e) { reviewsList.innerHTML = '<p style="color:red;">Ошибка загрузки</p>'; }
-            }
-
-            window.openReviews = () => {
-                profileModal.classList.remove('active'); mainContent.style.display = 'none';
-                topBar.style.display = 'none'; reviewsPage.classList.add('active');
-                window.scrollTo(0, 0); loadReviews();
-            };
-            window.closeReviews = () => {
-                reviewsPage.classList.remove('active'); mainContent.style.display = 'flex';
-                topBar.style.display = 'flex'; window.scrollTo(0, 0);
-            };
-            window.toggleReviewForm = () => reviewForm.classList.toggle('active');
-            window.setStars = (n) => {
-                currentStars = n;
-                document.querySelectorAll('.star').forEach((s, i) => { if (i < n) s.classList.add('active'); else s.classList.remove('active'); });
-                checkForm();
-            };
-            window.setNickMode = (mode) => {
-                if (mode === 'anon') {
-                    isCustomNick = false; btnAnon.classList.add('active'); btnCustom.classList.remove('active');
-                    nickInput.disabled = true; nickInput.value = '';
-                } else {
-                    isCustomNick = true; btnCustom.classList.add('active'); btnAnon.classList.remove('active');
-                    nickInput.disabled = false; nickInput.focus();
-                }
-                checkForm();
-            };
-            window.checkForm = () => {
-                const ok = currentStars > 0 && reviewDesc.value.trim().length > 0 && (isCustomNick ? nickInput.value.trim().length > 0 : true);
-                if (ok) { submitBtn.classList.add('active'); submitBtn.disabled = false; }
-                else { submitBtn.classList.remove('active'); submitBtn.disabled = true; }
-            };
-            window.submitReview = async () => {
-                if (submitBtn.disabled) return;
-                submitBtn.innerHTML = 'Отправка...'; submitBtn.disabled = true;
-                const author = isCustomNick ? nickInput.value.trim() : "аноним";
-                const newReview = { author, stars: currentStars, text: reviewDesc.value.trim(), date: new Date().toLocaleDateString('ru-RU') };
-                try {
-                    await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newReview) });
-                    reviewForm.classList.remove('active'); currentStars = 0;
-                    document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
-                    reviewDesc.value = ''; setNickMode('anon'); await loadReviews();
-                } catch (e) { alert('Ошибка'); }
-                finally { submitBtn.innerHTML = 'отправить'; checkForm(); }
-            };
         });
+        progressBar.addEventListener('click', (e) => {
+            const rect = progressBar.getBoundingClientRect();
+            audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+        });
+
+        // ============== ПРОФИЛЬ АВТОРА ==============
+        const profileModal = document.getElementById('profileModal');
+        window.openProfile = () => profileModal.classList.add('active');
+        profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.classList.remove('active'); });
+
+        // ============== ОТЗЫВЫ ==============
+        let currentStars = 0;
+        let isCustomNick = false;
+        let tgUser = null;
+        let isAdmin = false;
+        const ADMIN_ID = 8228444653; // <-- ЗАМЕНИ НА СВОЙ ID
+
+        const reviewsPage = document.getElementById('reviewsPage');
+        const mainContent = document.getElementById('mainContent');
+        const topBar = document.getElementById('topBar');
+        const reviewForm = document.getElementById('reviewForm');
+        const reviewDesc = document.getElementById('reviewDesc');
+        const nickInput = document.getElementById('nickInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnAnon = document.getElementById('btnAnon');
+        const btnCustom = document.getElementById('btnCustom');
+        const reviewsList = document.getElementById('reviewsList');
+        const authOverlay = document.getElementById('authOverlay');
+
+        try { const saved = localStorage.getItem('tg_user'); if (saved) tgUser = JSON.parse(saved); } catch(e) {}
+
+        function checkTelegramAuth() {
+            if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                const u = tg.initDataUnsafe.user;
+                if (u.id) {
+                    tgUser = { id: u.id, first_name: u.first_name || '', username: u.username || '', photo_url: u.photo_url || '' };
+                    localStorage.setItem('tg_user', JSON.stringify(tgUser));
+                }
+            }
+            isAdmin = !!(tgUser && tgUser.id === ADMIN_ID);
+        }
+        checkTelegramAuth();
+
+        async function loadReviews() {
+            reviewsList.innerHTML = '<p style="text-align:center; color:#666;">Загрузка...</p>';
+            try {
+                const res = await fetch('/api/reviews');
+                const reviews = await res.json();
+                reviewsList.innerHTML = reviews.length === 0 ? '<p style="text-align:center; color:#666;">Пока нет отзывов.</p>' : '';
+                reviews.forEach(r => {
+                    const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+                    const hasLink = r.username && r.username.length > 0;
+                    const authorHtml = hasLink ? `<a href="https://t.me/${r.username}" target="_blank">${r.author}</a>` : r.author;
+                    const avatarHtml = r.photo_url ? `<img src="${r.photo_url}" class="review-avatar" onerror="this.style.display='none'">` : '';
+                    const delCls = isAdmin ? 'review-delete visible' : 'review-delete';
+                    reviewsList.innerHTML += `
+                        <div class="review-card">
+                            <button class="${delCls}" onclick="deleteReview(${r.id})">🗑</button>
+                            <div class="review-header">
+                                <div class="review-author-wrap">
+                                    ${avatarHtml}
+                                    <span class="review-author">${authorHtml}</span>
+                                </div>
+                                <span class="review-stars">${stars}</span>
+                            </div>
+                            <div class="review-text">${r.text}</div>
+                        </div>`;
+                });
+            } catch (e) {
+                reviewsList.innerHTML = '<p style="text-align:center; color:#ff4444;">Ошибка загрузки</p>';
+            }
+        }
+
+        window.deleteReview = async (id) => {
+            if (!isAdmin) { alert('Удалять отзывы может только администратор'); return; }
+            if (!confirm('Удалить этот отзыв?')) return;
+            try {
+                const initData = tg ? tg.initData : '';
+                const res = await fetch(`/api/reviews?id=${id}`, { method: 'DELETE', headers: { 'X-Init-Data': initData } });
+                if (!res.ok) { const err = await res.json(); alert('Ошибка: ' + (err.error || 'не удалось удалить')); return; }
+                await loadReviews();
+            } catch (e) { alert('Не удалось удалить отзыв'); }
+        };
+
+        window.openReviews = () => {
+            profileModal.classList.remove('active');
+            mainContent.style.display = 'none';
+            topBar.style.display = 'none';
+            reviewsPage.classList.add('active');
+            window.scrollTo(0, 0);
+            loadReviews();
+        };
+        window.closeReviews = () => {
+            reviewsPage.classList.remove('active');
+            mainContent.style.display = 'flex';
+            topBar.style.display = 'flex';
+            window.scrollTo(0, 0);
+        };
+
+        window.startLeaveReview = () => {
+            if (tgUser) {
+                reviewForm.classList.add('active');
+                if (isCustomNick && tgUser.first_name) nickInput.value = tgUser.first_name;
+            } else {
+                authOverlay.classList.add('active');
+            }
+        };
+
+        window.loginWithTelegram = () => {
+            const botUrl = 'https://t.me/metashoping_bot?start=site_login';
+            if (tg) tg.openTelegramLink(botUrl); else window.location.href = botUrl;
+            authOverlay.innerHTML = `
+                <div style="color:#fff; text-align:center; max-width:340px;">
+                    <p style="margin-bottom:15px;">Перейдите в бота и нажмите <b>«войти»</b>. После подтверждения вернитесь на сайт.</p>
+                    <button onclick="location.reload()" style="padding:12px 28px; border-radius:50px; background:#fff; color:#000; border:none; font-weight:700; cursor:pointer;">Я подтвердил</button>
+                </div>`;
+        };
+
+        window.toggleReviewForm = () => reviewForm.classList.toggle('active');
+        window.setStars = (n) => {
+            currentStars = n;
+            document.querySelectorAll('.star').forEach((s, i) => { if (i < n) s.classList.add('active'); else s.classList.remove('active'); });
+            checkForm();
+        };
+        window.setNickMode = (mode) => {
+            if (mode === 'anon') {
+                isCustomNick = false; btnAnon.classList.add('active'); btnCustom.classList.remove('active');
+                nickInput.disabled = true; nickInput.value = '';
+            } else {
+                isCustomNick = true; btnCustom.classList.add('active'); btnAnon.classList.remove('active');
+                nickInput.disabled = false;
+                if (tgUser && tgUser.first_name && !nickInput.value) nickInput.value = tgUser.first_name;
+                nickInput.focus();
+            }
+            checkForm();
+        };
+        window.checkForm = () => {
+            const ok = currentStars > 0 && reviewDesc.value.trim().length > 0 && (isCustomNick ? nickInput.value.trim().length > 0 : true);
+            if (ok) { submitBtn.classList.add('active'); submitBtn.disabled = false; }
+            else { submitBtn.classList.remove('active'); submitBtn.disabled = true; }
+        };
+        window.submitReview = async () => {
+            if (submitBtn.disabled) return;
+            submitBtn.innerHTML = 'Отправка...'; submitBtn.disabled = true;
+            const author = isCustomNick ? nickInput.value.trim() : "аноним";
+            const newReview = {
+                author,
+                username: isCustomNick && tgUser ? tgUser.username : '',
+                photo_url: isCustomNick && tgUser ? tgUser.photo_url : '',
+                stars: currentStars,
+                text: reviewDesc.value.trim(),
+                date: new Date().toLocaleDateString('ru-RU')
+            };
+            try {
+                const res = await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newReview) });
+                if (!res.ok) throw new Error('Ошибка');
+                reviewForm.classList.remove('active');
+                currentStars = 0;
+                document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+                reviewDesc.value = '';
+                setNickMode('anon');
+                await loadReviews();
+            } catch (e) { alert('Не удалось отправить отзыв.'); }
+            finally { submitBtn.innerHTML = 'отправить'; checkForm(); }
+        };
     </script>
 </body>
 </html>
