@@ -32,8 +32,9 @@
         .project-name { font-size: 2.4rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
         .bio-text { text-align: center; color: var(--text-muted); font-size: 1rem; margin-bottom: 40px; max-width: 650px; }
 
-        .main-btn { display: inline-block; background-color: #000000; color: #ffffff; font-size: 1.2rem; font-weight: 600; padding: 16px 55px; border: 2px solid var(--border-color); border-radius: 50px; text-decoration: none; cursor: pointer; transition: all 0.15s ease; margin-bottom: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
+        .main-btn { display: inline-block; background-color: #000000; color: #ffffff; font-size: 1.2rem; font-weight: 600; padding: 16px 55px; border: 2px solid var(--border-color); border-radius: 50px; text-decoration: none; cursor: pointer; transition: all 0.15s ease; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
         .main-btn:active { transform: scale(0.94); }
+        .main-btn.secondary { padding: 14px 50px; font-size: 1.1rem; }
 
         .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; width: 100%; max-width: 700px; }
         .doc-link { background-color: var(--card-bg); padding: 16px; border-radius: 12px; text-decoration: none; color: var(--text-color); border: 2px solid var(--border-color); transition: all 0.15s ease; text-align: center; font-weight: 600; font-size: 0.9rem; }
@@ -116,6 +117,26 @@
         .player-progress-fill::after { content: ''; position: absolute; right: -4px; top: 50%; transform: translateY(-50%); width: 10px; height: 10px; background: #fff; border-radius: 50%; box-shadow: 0 0 8px rgba(255,255,255,0.6); }
         .player-time { font-size: 0.7rem; color: #888; font-variant-numeric: tabular-nums; }
 
+        /* ===== МАГАЗИН ===== */
+        .shop-modal .modal-content { max-width: 440px; padding: 30px 25px; }
+        .shop-modal-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 20px; letter-spacing: 1px; text-transform: uppercase; }
+        .shop-option-btn { display: block; width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 18px; border-radius: 14px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.15s ease; margin-bottom: 12px; }
+        .shop-option-btn:active { transform: scale(0.95); }
+
+        .countries-page { display: none; width: 100%; flex-direction: column; align-items: center; }
+        .countries-page.active { display: flex; }
+        .countries-grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        .country-btn {
+            position: relative; width: 100%; height: 110px;
+            border: 2px solid var(--border-color); border-radius: 14px;
+            background-color: #000; background-size: cover; background-position: center;
+            overflow: hidden; cursor: pointer; transition: transform 0.15s ease;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .country-btn::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 0; }
+        .country-btn:active { transform: scale(0.95); }
+        .country-btn span { position: relative; z-index: 1; color: #fff; font-weight: 800; font-size: 1.05rem; text-align: center; padding: 0 10px; letter-spacing: 1px; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
+
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -129,7 +150,7 @@
 </head>
 <body>
 
-    <!-- Модалка профиля автора -->
+    <!-- Профиль автора -->
     <div class="modal-overlay" id="profileModal">
         <div class="modal-content">
             <img src="/avatar.png" alt="Author" class="profile-avatar" onerror="this.src='/logo.png'">
@@ -139,7 +160,17 @@
         </div>
     </div>
 
-    <!-- Блюр входа через Telegram -->
+    <!-- Модалка магазина -->
+    <div class="modal-overlay shop-modal" id="shopModal">
+        <div class="modal-content">
+            <div class="shop-modal-title">Магазин</div>
+            <button class="shop-option-btn" onclick="openEmailRent()">Аренда почты</button>
+            <button class="shop-option-btn" onclick="openShopAccounts()">Покупка аккаунта</button>
+            <button class="shop-option-btn" style="border-color:#333;color:#888;margin-top:15px;margin-bottom:0;font-size:0.9rem;" onclick="closeShopModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Блюр входа -->
     <div class="auth-overlay" id="authOverlay">
         <button class="auth-btn" onclick="loginWithTelegram()">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
@@ -164,12 +195,19 @@
             </p>
 
             <a href="https://t.me/metashoping_bot" class="main-btn" target="_blank">Открыть бота</a>
+            <button class="main-btn secondary" onclick="openShopModal()">Магазин</button>
 
-            <div class="links-grid">
+            <div class="links-grid" style="margin-top:25px;">
                 <a href="/privacy.html" class="doc-link">Политика конфиденциальности</a>
                 <a href="/terms.html" class="doc-link">Пользовательское соглашение</a>
                 <a href="/market-rules.html" class="doc-link">Условия рынка</a>
             </div>
+        </div>
+
+        <!-- Страница выбора страны -->
+        <div class="countries-page" id="countriesPage">
+            <button class="back-btn" onclick="closeCountriesPage()">← Назад</button>
+            <div class="countries-grid" id="countriesGrid"></div>
         </div>
 
         <div class="reviews-page" id="reviewsPage">
@@ -223,9 +261,10 @@
     <audio id="bgMusic" src="/cachalot.mp3" loop preload="metadata"></audio>
 
     <script>
-        // ============== TELEGRAM ==============
         const tg = window.Telegram?.WebApp;
         if (tg) { tg.ready(); tg.expand(); }
+
+        const BOT_URL = "https://t.me/metashoping_bot";
 
         // ============== ПЛЕЕР ==============
         const audio = document.getElementById('bgMusic');
@@ -267,16 +306,104 @@
         window.openProfile = () => profileModal.classList.add('active');
         profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.classList.remove('active'); });
 
+        // ============== МАГАЗИН ==============
+        const shopModal = document.getElementById('shopModal');
+        const countriesPage = document.getElementById('countriesPage');
+        const countriesGrid = document.getElementById('countriesGrid');
+        const reviewsPage = document.getElementById('reviewsPage');
+        const mainContent = document.getElementById('mainContent');
+        const topBar = document.getElementById('topBar');
+
+        window.openShopModal = () => shopModal.classList.add('active');
+        window.closeShopModal = () => shopModal.classList.remove('active');
+        shopModal.addEventListener('click', (e) => { if (e.target === shopModal) shopModal.classList.remove('active'); });
+
+        window.openEmailRent = () => {
+            shopModal.classList.remove('active');
+            const url = `${BOT_URL}?start=shop_emails`;
+            if (tg) tg.openTelegramLink(url); else window.location.href = url;
+        };
+
+        window.openShopAccounts = () => {
+            shopModal.classList.remove('active');
+            mainContent.style.display = 'none';
+            topBar.style.display = 'none';
+            countriesPage.classList.add('active');
+            window.scrollTo(0, 0);
+            loadCountries();
+        };
+
+        window.closeCountriesPage = () => {
+            countriesPage.classList.remove('active');
+            mainContent.style.display = 'flex';
+            topBar.style.display = 'flex';
+            window.scrollTo(0, 0);
+        };
+
+        async function loadCountries() {
+            countriesGrid.innerHTML = '<p style="color:#888;">Загрузка...</p>';
+            try {
+                const res = await fetch('/api/shop');
+                const countries = await res.json();
+                if (!countries.length) {
+                    countriesGrid.innerHTML = '<p style="color:#888;grid-column:1/-1;text-align:center;">Нет товаров в наличии.</p>';
+                    return;
+                }
+                countriesGrid.innerHTML = '';
+                countries.forEach(c => {
+                    const btn = document.createElement('button');
+                    btn.className = 'country-btn';
+                    btn.innerHTML = `<span>${c.country}</span>`;
+                    btn.style.backgroundImage = `url('https://flagcdn.com/w320/${countryToCode(c.country)}.png')`;
+                    btn.onclick = () => {
+                        const url = `${BOT_URL}?start=shop_country_${encodeURIComponent(c.country)}`;
+                        if (tg) tg.openTelegramLink(url); else window.location.href = url;
+                    };
+                    countriesGrid.appendChild(btn);
+                });
+            } catch (e) {
+                countriesGrid.innerHTML = '<p style="color:#ff4444;grid-column:1/-1;text-align:center;">Ошибка загрузки стран</p>';
+            }
+        }
+
+        function countryToCode(name) {
+            const map = {
+                "США": "us", "Россия": "ru", "Германия": "de", "Франция": "fr", "Испания": "es",
+                "Италия": "it", "Великобритания": "gb", "Польша": "pl", "Украина": "ua", "Казахстан": "kz",
+                "Турция": "tr", "Китай": "cn", "Япония": "jp", "Корея": "kr", "Индия": "in",
+                "Нидерланды": "nl", "Бельгия": "be", "Швейцария": "ch", "Австрия": "at", "Швеция": "se",
+                "Норвегия": "no", "Дания": "dk", "Финляндия": "fi", "Чехия": "cz", "Греция": "gr",
+                "Португалия": "pt", "Румыния": "ro", "Венгрия": "hu", "Болгария": "bg", "Сербия": "rs",
+                "Аргентина": "ar", "Бразилия": "br", "Мексика": "mx", "Канада": "ca", "Австралия": "au",
+                "Новая Зеландия": "nz", "Сингапур": "sg", "Таиланд": "th", "Вьетнам": "vn", "Малайзия": "my",
+                "Индонезия": "id", "Филиппины": "ph", "ОАЭ": "ae", "Израиль": "il", "Египет": "eg",
+                "ЮАР": "za", "Марокко": "ma", "Алжир": "dz", "Тунис": "tn", "Кения": "ke",
+                "Нигерия": "ng", "Беларусь": "by", "Молдова": "md", "Грузия": "ge", "Армения": "am",
+                "Азербайджан": "az", "Узбекистан": "uz", "Кыргызстан": "kg", "Таджикистан": "tj",
+                "Туркменистан": "tm", "Монголия": "mn", "Непал": "np", "Пакистан": "pk", "Бангладеш": "bd",
+                "Шри-Ланка": "lk", "Мьянма": "mm", "Камбоджа": "kh", "Лаос": "la", "Бруней": "bn",
+                "Кувейт": "kw", "Саудовская Аравия": "sa", "Катар": "qa", "Бахрейн": "bh", "Оман": "om",
+                "Иордания": "jo", "Ливан": "lb", "Ирак": "iq", "Иран": "ir", "Афганистан": "af",
+                "Сирия": "sy", "Йемен": "ye", "Эфиопия": "et", "Гана": "gh", "Сенегал": "sn",
+                "Кот-д'Ивуар": "ci", "Камерун": "cm", "Ангола": "ao", "Замбия": "zm", "Зимбабве": "zw",
+                "Мозамбик": "mz", "Мадагаскар": "mg", "Намибия": "na", "Ботсвана": "bw", "Лесото": "ls",
+                "Эсватини": "sz", "Маврикий": "mu", "Сейшелы": "sc", "Мальдивы": "mv", "Бутан": "bt",
+                "Люксембург": "lu", "Ирландия": "ie", "Исландия": "is", "Мальта": "mt", "Кипр": "cy",
+                "Латвия": "lv", "Литва": "lt", "Эстония": "ee", "Словакия": "sk", "Словения": "si",
+                "Хорватия": "hr", "Босния": "ba", "Македония": "mk", "Албания": "al", "Черногория": "me",
+                "Косово": "xk", "Андорра": "ad", "Монако": "mc", "Сан-Марино": "sm", "Лихтенштейн": "li",
+                "Гибралтар": "gi", "Гренландия": "gl", "Фарерские острова": "fo"
+            };
+            return map[name] || "un";
+        }
+
         // ============== ОТЗЫВЫ ==============
         let currentStars = 0;
         let isCustomNick = false;
         let tgUser = null;
         let isAdmin = false;
-        const ADMIN_ID = 8228444653; // <-- ЗАМЕНИ НА СВОЙ ID
+        const ADMIN_ID = 8228444653;
 
-        const reviewsPage = document.getElementById('reviewsPage');
-        const mainContent = document.getElementById('mainContent');
-        const topBar = document.getElementById('topBar');
         const reviewForm = document.getElementById('reviewForm');
         const reviewDesc = document.getElementById('reviewDesc');
         const nickInput = document.getElementById('nickInput');
@@ -375,7 +502,6 @@
                 </div>`;
         };
 
-        window.toggleReviewForm = () => reviewForm.classList.toggle('active');
         window.setStars = (n) => {
             currentStars = n;
             document.querySelectorAll('.star').forEach((s, i) => { if (i < n) s.classList.add('active'); else s.classList.remove('active'); });
