@@ -18,41 +18,72 @@
             --tg-blue: #229ED9;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; position: relative; }
         body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 70%); z-index: -1; pointer-events: none; }
 
-        .container { max-width: 800px; margin: 0 auto; padding: 20px 20px 180px 20px; flex: 1; display: flex; flex-direction: column; align-items: center; width: 100%; }
+        /* ===== СНЕГ ===== */
+        #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 20px 20px 180px 20px; flex: 1; display: flex; flex-direction: column; align-items: center; width: 100%; position: relative; z-index: 2; }
+
+        /* ===== ВЕРХНЯЯ ПАНЕЛЬ ===== */
         .top-bar { width: 100%; display: flex; justify-content: flex-start; align-items: center; gap: 15px; margin-bottom: 40px; padding: 10px 0; }
         .author-text { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
-        .top-avatar { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--border-color); object-fit: cover; cursor: pointer; transition: transform 0.2s ease; background-color: #111; }
+        .top-avatar { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--border-color); object-fit: cover; cursor: pointer; transition: transform 0.2s ease; background-color: #111; position: relative; box-shadow: 0 0 15px rgba(150, 200, 255, 0.15); }
         .top-avatar:active { transform: scale(0.9); }
 
-        .logo-container { text-align: center; margin-bottom: 25px; animation: fadeInDown 0.8s ease-out; }
-        .logo-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-color); box-shadow: 0 0 25px rgba(255, 255, 255, 0.1); margin-bottom: 20px; background-color: #111; }
-        .project-name { font-size: 2.4rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+        /* ===== ЛОГОТИП ===== */
+        .logo-container { text-align: center; margin-bottom: 25px; animation: fadeInDown 0.8s ease-out; position: relative; }
+        .logo-wrapper { position: relative; display: inline-block; }
+        .logo-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -6px; left: 10px; right: 10px;
+            height: 16px;
+            background:
+                radial-gradient(ellipse 22px 12px at 15px 100%, #fff 0%, #fff 45%, transparent 55%),
+                radial-gradient(ellipse 28px 14px at 60px 100%, #fff 0%, #fff 45%, transparent 55%),
+                radial-gradient(ellipse 24px 13px at 110px 100%, #fff 0%, #fff 45%, transparent 55%),
+                radial-gradient(ellipse 26px 14px at 160px 100%, #fff 0%, #fff 45%, transparent 55%);
+            background-repeat: no-repeat;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+            pointer-events: none;
+            z-index: 3;
+        }
+        .logo-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-color); box-shadow: 0 0 25px rgba(150, 200, 255, 0.2); margin-bottom: 20px; background-color: #111; }
+        .project-name { font-size: 2.4rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; position: relative; display: inline-block; }
+        .project-name::after { content: '❄'; font-size: 1.2rem; position: absolute; right: -30px; top: -5px; opacity: 0.6; animation: float 4s ease-in-out infinite; }
+
         .bio-text { text-align: center; color: var(--text-muted); font-size: 1rem; margin-bottom: 40px; max-width: 650px; }
 
-        .main-btn { display: inline-block; background-color: #000000; color: #ffffff; font-size: 1.2rem; font-weight: 600; padding: 16px 55px; border: 2px solid var(--border-color); border-radius: 50px; text-decoration: none; cursor: pointer; transition: all 0.15s ease; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
+        /* ===== КНОПКИ С СУГРОБЧИКАМИ ===== */
+        .main-btn { position: relative; display: inline-block; background-color: #000000; color: #ffffff; font-size: 1.2rem; font-weight: 600; padding: 16px 55px; border: 2px solid var(--border-color); border-radius: 50px; text-decoration: none; cursor: pointer; transition: all 0.15s ease; margin-bottom: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.6), 0 0 20px rgba(150,200,255,0.1); }
+        .main-btn::before { content: ''; position: absolute; top: -10px; left: 20px; right: 20px; height: 14px; background: radial-gradient(ellipse 20px 10px at 20px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 24px 12px at 55px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 22px 11px at 95px 100%, #fff 0%, #fff 45%, transparent 55%); background-repeat: no-repeat; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); pointer-events: none; }
         .main-btn:active { transform: scale(0.94); }
-        .main-btn.secondary { padding: 14px 50px; font-size: 1.1rem; }
 
-        .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; width: 100%; max-width: 700px; }
-        .doc-link { background-color: var(--card-bg); padding: 16px; border-radius: 12px; text-decoration: none; color: var(--text-color); border: 2px solid var(--border-color); transition: all 0.15s ease; text-align: center; font-weight: 600; font-size: 0.9rem; }
+        .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; width: 100%; max-width: 700px; margin-top: 25px; }
+        .doc-link { position: relative; background-color: var(--card-bg); padding: 16px; border-radius: 12px; text-decoration: none; color: var(--text-color); border: 2px solid var(--border-color); transition: all 0.15s ease; text-align: center; font-weight: 600; font-size: 0.9rem; box-shadow: 0 0 15px rgba(150, 200, 255, 0.08); }
+        .doc-link::before { content: ''; position: absolute; top: -9px; left: 15px; right: 15px; height: 12px; background: radial-gradient(ellipse 18px 9px at 18px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 22px 11px at 55px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 20px 10px at 95px 100%, #fff 0%, #fff 45%, transparent 55%); background-repeat: no-repeat; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); pointer-events: none; }
         .doc-link:active { transform: scale(0.94); }
 
+        /* ===== МОДАЛКА ===== */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
         .modal-overlay.active { display: flex; }
-        .modal-content { background-color: #000; border: 2px solid var(--border-color); border-radius: 20px; padding: 30px 20px; width: 100%; max-width: 400px; text-align: center; }
-        .profile-avatar { width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--border-color); margin-bottom: 15px; object-fit: cover; }
+        .modal-content { position: relative; background-color: #000; border: 2px solid var(--border-color); border-radius: 20px; padding: 30px 20px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 0 30px rgba(150, 200, 255, 0.15); }
+        .modal-content::before { content: ''; position: absolute; top: -14px; left: 20px; right: 20px; height: 18px; background: radial-gradient(ellipse 24px 12px at 24px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 28px 14px at 70px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 22px 12px at 120px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 26px 14px at 170px 100%, #fff 0%, #fff 45%, transparent 55%); background-repeat: no-repeat; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); pointer-events: none; }
+        .profile-avatar { width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--border-color); margin-bottom: 15px; object-fit: cover; box-shadow: 0 0 20px rgba(150, 200, 255, 0.2); }
         .profile-nick { font-size: 1.3rem; font-weight: 800; margin-bottom: 5px; }
         .profile-username { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-decoration: none; display: inline-block; margin-bottom: 25px; }
         .btn-reviews { display: block; width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 12px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; }
 
+        /* ===== ОТЗЫВЫ ===== */
         .reviews-page { display: none; width: 100%; flex-direction: column; align-items: center; }
         .reviews-page.active { display: flex; }
-        .btn-leave-review { width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 15px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 30px; }
+        .btn-leave-review { width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 15px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 30px; position: relative; }
+        .btn-leave-review::before { content: ''; position: absolute; top: -10px; left: 20px; right: 20px; height: 14px; background: radial-gradient(ellipse 20px 10px at 20px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 24px 12px at 60px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 22px 11px at 100px 100%, #fff 0%, #fff 45%, transparent 55%); background-repeat: no-repeat; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); pointer-events: none; }
 
-        .review-form { display: none; width: 100%; background: #000; border: 2px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 30px; flex-direction: column; gap: 15px; }
+        .review-form { display: none; width: 100%; background: #000; border: 2px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 30px; flex-direction: column; gap: 15px; position: relative; }
+        .review-form::before { content: ''; position: absolute; top: -12px; left: 20px; right: 20px; height: 16px; background: radial-gradient(ellipse 22px 11px at 22px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 26px 13px at 65px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 20px 11px at 110px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 24px 13px at 155px 100%, #fff 0%, #fff 45%, transparent 55%); background-repeat: no-repeat; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); pointer-events: none; }
         .review-form.active { display: flex; }
         .stars-selector { display: flex; justify-content: center; gap: 10px; font-size: 2rem; cursor: pointer; }
         .star { color: #333; transition: 0.2s; }
@@ -67,7 +98,8 @@
         .btn-submit.active { border-color: #fff; color: #fff; cursor: pointer; }
 
         .reviews-list { width: 100%; display: flex; flex-direction: column; gap: 15px; }
-        .review-card { background: #000; border: 2px solid var(--border-color); border-radius: 16px; padding: 20px; text-align: left; position: relative; }
+        .review-card { position: relative; background: #000; border: 2px solid var(--border-color); border-radius: 16px; padding: 20px; text-align: left; margin-top: 15px; box-shadow: 0 0 15px rgba(150, 200, 255, 0.08); }
+        .review-card::before { content: ''; position: absolute; top: -10px; left: 15px; right: 15px; height: 14px; background: radial-gradient(ellipse 20px 10px at 20px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 24px 12px at 60px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 22px 11px at 105px 100%, #fff 0%, #fff 45%, transparent 55%), radial-gradient(ellipse 20px 10px at 145px 100%, #fff 0%, #fff 45%, transparent 55%); background-repeat: no-repeat; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); pointer-events: none; }
         .review-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: center; gap: 10px; }
         .review-author-wrap { display: flex; align-items: center; gap: 10px; }
         .review-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #fff; }
@@ -77,31 +109,23 @@
         .review-stars { color: var(--star-gold); font-size: 1.1rem; letter-spacing: 2px; }
         .review-text { color: var(--text-muted); font-size: 0.95rem; margin-top: 8px; }
 
-        .review-delete {
-            position: absolute;
-            top: 10px; right: 10px;
-            background: #ff2a2a; color: #fff;
-            border: none; border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 0.75rem; font-weight: 700;
-            cursor: pointer;
-            transition: 0.15s;
-            display: none;
-        }
+        .review-delete { position: absolute; top: 10px; right: 10px; background: #ff2a2a; color: #fff; border: none; border-radius: 8px; padding: 5px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: 0.15s; display: none; }
         .review-delete.visible { display: block; }
         .review-delete:hover { background: #ff0000; transform: scale(1.05); }
         .review-delete:active { transform: scale(0.95); }
 
         .back-btn { display: inline-flex; align-items: center; background: transparent; color: var(--text-muted); padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 2px solid #333; transition: all 0.15s ease; margin-bottom: 20px; align-self: flex-start; }
 
+        /* ===== БЛЮР АВТОРИЗАЦИИ ===== */
         .auth-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(15px); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px; }
         .auth-overlay.active { display: flex; }
         .auth-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--tg-blue); color: #fff; border: none; padding: 16px 32px; border-radius: 50px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 8px 30px rgba(34, 158, 217, 0.4); }
         .auth-btn:active { transform: scale(0.95); }
         .auth-btn svg { width: 26px; height: 26px; }
 
-        .player { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 420px; background: rgba(15, 15, 15, 0.92); backdrop-filter: blur(10px); border: 1px solid #333; border-radius: 18px; padding: 12px 15px; display: flex; align-items: center; gap: 12px; z-index: 200; box-shadow: 0 8px 30px rgba(0,0,0,0.7); }
-        .player-art { width: 52px; height: 52px; border-radius: 10px; background: linear-gradient(135deg, #111, #333); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; overflow: hidden; border: 1px solid #444; }
+        /* ===== ПЛЕЕР ===== */
+        .player { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 420px; background: rgba(15, 15, 15, 0.92); backdrop-filter: blur(10px); border: 1px solid #333; border-radius: 18px; padding: 12px 15px; display: flex; align-items: center; gap: 12px; z-index: 200; box-shadow: 0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(150,200,255,0.1); }
+        .player-art { width: 52px; height: 52px; border-radius: 10px; background: linear-gradient(135deg, #111, #333); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; overflow: hidden; border: 1px solid #444; position: relative; }
         .player-art img { width: 100%; height: 100%; object-fit: cover; }
         .player-info { flex: 1; min-width: 0; }
         .player-title { font-weight: 800; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -126,31 +150,83 @@
         .countries-page { display: none; width: 100%; flex-direction: column; align-items: center; }
         .countries-page.active { display: flex; }
         .countries-grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
-        .country-btn {
-            position: relative; width: 100%; height: 110px;
-            border: 2px solid var(--border-color); border-radius: 14px;
-            background-color: #000; background-size: cover; background-position: center;
-            overflow: hidden; cursor: pointer; transition: transform 0.15s ease;
-            display: flex; align-items: center; justify-content: center;
-        }
+        .country-btn { position: relative; width: 100%; height: 110px; border: 2px solid var(--border-color); border-radius: 14px; background-color: #000; background-size: cover; background-position: center; overflow: hidden; cursor: pointer; transition: transform 0.15s ease; display: flex; align-items: center; justify-content: center; }
         .country-btn::before { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 0; }
         .country-btn:active { transform: scale(0.95); }
         .country-btn span { position: relative; z-index: 1; color: #fff; font-weight: 800; font-size: 1.05rem; text-align: center; padding: 0 10px; letter-spacing: 1px; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
 
+        /* ===== УКРАШЕНИЯ-СНЕЖИНКИ ===== */
+        .snowflake-corner { position: fixed; font-size: 2.2rem; opacity: 0.7; pointer-events: none; z-index: 1; animation: float 5s ease-in-out infinite; }
+        .snowflake-corner.tl { top: 70px; left: 15px; }
+        .snowflake-corner.tr { top: 70px; right: 15px; animation-delay: 1s; }
+        .snowflake-corner.bl { bottom: 90px; left: 15px; animation-delay: 2s; }
+        .snowflake-corner.br { bottom: 90px; right: 15px; animation-delay: 3s; }
+
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(8deg); } }
+
+        /* ===== НЕОНОВЫЕ ГИРЛЯНДЫ ===== */
+        .garland { position: fixed; top: 0; left: 0; width: 100%; height: 60px; display: flex; justify-content: space-around; align-items: flex-start; pointer-events: none; z-index: 100; padding: 0 10px; box-sizing: border-box; }
+        .garland-bulb { position: relative; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6d6, #ffb347 40%, #ff8c00 80%); box-shadow: 0 0 8px #ffb347, 0 0 16px #ff9a2e, 0 0 28px #ff8c00, 0 0 40px rgba(255, 140, 0, 0.5); animation: bulb-glow 2.5s ease-in-out infinite; margin-top: 6px; transform-origin: top center; }
+        .garland-bulb::before { content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 2px; height: 10px; background: #1a1a1a; border-radius: 2px; }
+        @keyframes bulb-glow {
+            0%, 100% { box-shadow: 0 0 8px #ffb347, 0 0 16px #ff9a2e, 0 0 28px #ff8c00, 0 0 40px rgba(255, 140, 0, 0.5); opacity: 1; }
+            50% { box-shadow: 0 0 4px #ffb347, 0 0 10px #ff9a2e, 0 0 18px #ff8c00, 0 0 25px rgba(255, 140, 0, 0.35); opacity: 0.8; }
+        }
+        .garland-bulb:nth-child(1) { animation-delay: 0s; }
+        .garland-bulb:nth-child(2) { animation-delay: 0.2s; }
+        .garland-bulb:nth-child(3) { animation-delay: 0.4s; }
+        .garland-bulb:nth-child(4) { animation-delay: 0.6s; }
+        .garland-bulb:nth-child(5) { animation-delay: 0.8s; }
+        .garland-bulb:nth-child(6) { animation-delay: 1.0s; }
+        .garland-bulb:nth-child(7) { animation-delay: 1.2s; }
+        .garland-bulb:nth-child(8) { animation-delay: 1.4s; }
+        .garland-bulb:nth-child(9) { animation-delay: 1.6s; }
+        .garland-bulb:nth-child(10) { animation-delay: 1.8s; }
+        .garland-bulb:nth-child(11) { animation-delay: 2.0s; }
+        .garland-bulb:nth-child(12) { animation-delay: 2.2s; }
+        body::after { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 120px; background: radial-gradient(ellipse at top, rgba(255, 180, 80, 0.18) 0%, transparent 70%); pointer-events: none; z-index: 99; }
 
         @media (max-width: 600px) {
             .project-name { font-size: 1.8rem; }
             .logo-img { width: 100px; height: 100px; }
             .main-btn { padding: 14px 40px; font-size: 1.1rem; }
             .player { max-width: none; left: 15px; right: 15px; transform: none; width: auto; }
+            .snowflake-corner { font-size: 1.6rem; }
+            .garland { height: 50px; }
+            .garland-bulb { width: 11px; height: 11px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Профиль автора -->
+    <!-- Снег -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Гирлянда -->
+    <div class="garland">
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+    </div>
+
+    <!-- Новогодние снежинки по углам -->
+    <div class="snowflake-corner tl">❄️</div>
+    <div class="snowflake-corner tr">❄️</div>
+    <div class="snowflake-corner bl">🎄</div>
+    <div class="snowflake-corner br">🎁</div>
+
+    <!-- Модалка профиля автора -->
     <div class="modal-overlay" id="profileModal">
         <div class="modal-content">
             <img src="/avatar.png" alt="Author" class="profile-avatar" onerror="this.src='/logo.png'">
@@ -186,7 +262,9 @@
 
         <div id="mainContent" style="width:100%; display:flex; flex-direction:column; align-items:center;">
             <div class="logo-container">
-                <img src="/logo.png" alt="MetaShop Logo" class="logo-img" onerror="this.style.display='none'">
+                <div class="logo-wrapper">
+                    <img src="/logo.png" alt="MetaShop Logo" class="logo-img" onerror="this.style.display='none'">
+                </div>
                 <h1 class="project-name">MetaShop</h1>
             </div>
 
@@ -197,14 +275,13 @@
             <a href="https://t.me/metashoping_bot" class="main-btn" target="_blank">Открыть бота</a>
             <button class="main-btn secondary" onclick="openShopModal()">Магазин</button>
 
-            <div class="links-grid" style="margin-top:25px;">
+            <div class="links-grid">
                 <a href="/privacy.html" class="doc-link">Политика конфиденциальности</a>
                 <a href="/terms.html" class="doc-link">Пользовательское соглашение</a>
                 <a href="/market-rules.html" class="doc-link">Условия рынка</a>
             </div>
         </div>
 
-        <!-- Страница выбора страны -->
         <div class="countries-page" id="countriesPage">
             <button class="back-btn" onclick="closeCountriesPage()">← Назад</button>
             <div class="countries-grid" id="countriesGrid"></div>
@@ -235,7 +312,6 @@
         </div>
     </div>
 
-    <!-- Плеер -->
     <div class="player">
         <div class="player-art">
             <img src="/cachalot.jpg" alt="" onerror="this.style.display='none'; this.parentElement.textContent='🎵'">
@@ -266,6 +342,38 @@
 
         const BOT_URL = "https://t.me/metashoping_bot";
 
+        // ============== СНЕГ ==============
+        (function initSnow() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let W, H, flakes = [];
+            function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+            resize(); window.addEventListener('resize', resize);
+            function makeFlake() {
+                return { x: Math.random() * W, y: Math.random() * H - H, r: Math.random() * 2.5 + 1, speed: Math.random() * 0.6 + 0.3, drift: Math.random() * 0.6 - 0.3, opacity: Math.random() * 0.6 + 0.3 };
+            }
+            for (let i = 0; i < 90; i++) flakes.push(makeFlake());
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                flakes.forEach(f => {
+                    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                    ctx.shadowBlur = 6; ctx.shadowColor = 'rgba(255,255,255,0.6)'; ctx.fill(); ctx.shadowBlur = 0;
+                });
+            }
+            function update() {
+                flakes.forEach(f => {
+                    f.y += f.speed; f.x += f.drift;
+                    if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+                    if (f.x > W + 10) f.x = -10;
+                    if (f.x < -10) f.x = W + 10;
+                });
+            }
+            function loop() { draw(); update(); requestAnimationFrame(loop); }
+            loop();
+        })();
+
         // ============== ПЛЕЕР ==============
         const audio = document.getElementById('bgMusic');
         const playBtn = document.getElementById('playBtn');
@@ -277,31 +385,19 @@
         const ICON_PLAY = `<path d="M8 5v14l11-7z"/>`;
         const ICON_PAUSE = `<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>`;
         let fadeInterval;
-
         function fmt(t) { if (!isFinite(t)) return "0:00"; const m = Math.floor(t / 60), s = Math.floor(t % 60); return m + ":" + (s < 10 ? "0" : "") + s; }
         function fadeIn() {
             clearInterval(fadeInterval); audio.volume = 0;
-            audio.play().then(() => {
-                fadeInterval = setInterval(() => { if (audio.volume < 0.29) audio.volume = Math.min(0.3, audio.volume + 0.02); else clearInterval(fadeInterval); }, 50);
-            }).catch(e => console.log(e));
+            audio.play().then(() => { fadeInterval = setInterval(() => { if (audio.volume < 0.29) audio.volume = Math.min(0.3, audio.volume + 0.02); else clearInterval(fadeInterval); }, 50); }).catch(e => console.log(e));
             playIcon.innerHTML = ICON_PAUSE;
         }
         function fadeOut() { clearInterval(fadeInterval); audio.pause(); audio.volume = 0; playIcon.innerHTML = ICON_PLAY; }
         playBtn.addEventListener('click', () => { if (audio.paused) fadeIn(); else fadeOut(); });
         audio.addEventListener('loadedmetadata', () => { durTime.textContent = fmt(audio.duration); });
-        audio.addEventListener('timeupdate', () => {
-            if (audio.duration) {
-                const pct = (audio.currentTime / audio.duration) * 100;
-                progressFill.style.width = pct + "%";
-                curTime.textContent = fmt(audio.currentTime);
-            }
-        });
-        progressBar.addEventListener('click', (e) => {
-            const rect = progressBar.getBoundingClientRect();
-            audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
-        });
+        audio.addEventListener('timeupdate', () => { if (audio.duration) { const pct = (audio.currentTime / audio.duration) * 100; progressFill.style.width = pct + "%"; curTime.textContent = fmt(audio.currentTime); } });
+        progressBar.addEventListener('click', (e) => { const rect = progressBar.getBoundingClientRect(); audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration; });
 
-        // ============== ПРОФИЛЬ АВТОРА ==============
+        // ============== ПРОФИЛЬ ==============
         const profileModal = document.getElementById('profileModal');
         window.openProfile = () => profileModal.classList.add('active');
         profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.classList.remove('active'); });
@@ -345,25 +441,17 @@
             try {
                 const res = await fetch('/api/shop');
                 const countries = await res.json();
-                if (!countries.length) {
-                    countriesGrid.innerHTML = '<p style="color:#888;grid-column:1/-1;text-align:center;">Нет товаров в наличии.</p>';
-                    return;
-                }
+                if (!countries.length) { countriesGrid.innerHTML = '<p style="color:#888;grid-column:1/-1;text-align:center;">Нет товаров в наличии.</p>'; return; }
                 countriesGrid.innerHTML = '';
                 countries.forEach(c => {
                     const btn = document.createElement('button');
                     btn.className = 'country-btn';
                     btn.innerHTML = `<span>${c.country}</span>`;
                     btn.style.backgroundImage = `url('https://flagcdn.com/w320/${countryToCode(c.country)}.png')`;
-                    btn.onclick = () => {
-                        const url = `${BOT_URL}?start=shop_country_${encodeURIComponent(c.country)}`;
-                        if (tg) tg.openTelegramLink(url); else window.location.href = url;
-                    };
+                    btn.onclick = () => { const url = `${BOT_URL}?start=shop_country_${encodeURIComponent(c.country)}`; if (tg) tg.openTelegramLink(url); else window.location.href = url; };
                     countriesGrid.appendChild(btn);
                 });
-            } catch (e) {
-                countriesGrid.innerHTML = '<p style="color:#ff4444;grid-column:1/-1;text-align:center;">Ошибка загрузки стран</p>';
-            }
+            } catch (e) { countriesGrid.innerHTML = '<p style="color:#ff4444;grid-column:1/-1;text-align:center;">Ошибка загрузки стран</p>'; }
         }
 
         function countryToCode(name) {
@@ -403,7 +491,6 @@
         let tgUser = null;
         let isAdmin = false;
         const ADMIN_ID = 8228444653;
-
         const reviewForm = document.getElementById('reviewForm');
         const reviewDesc = document.getElementById('reviewDesc');
         const nickInput = document.getElementById('nickInput');
@@ -452,9 +539,7 @@
                             <div class="review-text">${r.text}</div>
                         </div>`;
                 });
-            } catch (e) {
-                reviewsList.innerHTML = '<p style="text-align:center; color:#ff4444;">Ошибка загрузки</p>';
-            }
+            } catch (e) { reviewsList.innerHTML = '<p style="text-align:center; color:#ff4444;">Ошибка загрузки</p>'; }
         }
 
         window.deleteReview = async (id) => {
@@ -468,83 +553,38 @@
             } catch (e) { alert('Не удалось удалить отзыв'); }
         };
 
-        window.openReviews = () => {
-            profileModal.classList.remove('active');
-            mainContent.style.display = 'none';
-            topBar.style.display = 'none';
-            reviewsPage.classList.add('active');
-            window.scrollTo(0, 0);
-            loadReviews();
-        };
-        window.closeReviews = () => {
-            reviewsPage.classList.remove('active');
-            mainContent.style.display = 'flex';
-            topBar.style.display = 'flex';
-            window.scrollTo(0, 0);
-        };
+        window.openReviews = () => { profileModal.classList.remove('active'); mainContent.style.display = 'none'; topBar.style.display = 'none'; reviewsPage.classList.add('active'); window.scrollTo(0, 0); loadReviews(); };
+        window.closeReviews = () => { reviewsPage.classList.remove('active'); mainContent.style.display = 'flex'; topBar.style.display = 'flex'; window.scrollTo(0, 0); };
 
         window.startLeaveReview = () => {
-            if (tgUser) {
-                reviewForm.classList.add('active');
-                if (isCustomNick && tgUser.first_name) nickInput.value = tgUser.first_name;
-            } else {
-                authOverlay.classList.add('active');
-            }
+            if (tgUser) { reviewForm.classList.add('active'); if (isCustomNick && tgUser.first_name) nickInput.value = tgUser.first_name; }
+            else { authOverlay.classList.add('active'); }
         };
 
         window.loginWithTelegram = () => {
             const botUrl = 'https://t.me/metashoping_bot?start=site_login';
             if (tg) tg.openTelegramLink(botUrl); else window.location.href = botUrl;
-            authOverlay.innerHTML = `
-                <div style="color:#fff; text-align:center; max-width:340px;">
-                    <p style="margin-bottom:15px;">Перейдите в бота и нажмите <b>«войти»</b>. После подтверждения вернитесь на сайт.</p>
-                    <button onclick="location.reload()" style="padding:12px 28px; border-radius:50px; background:#fff; color:#000; border:none; font-weight:700; cursor:pointer;">Я подтвердил</button>
-                </div>`;
+            authOverlay.innerHTML = `<div style="color:#fff; text-align:center; max-width:340px;"><p style="margin-bottom:15px;">Перейдите в бота и нажмите <b>«войти»</b>. После подтверждения вернитесь на сайт.</p><button onclick="location.reload()" style="padding:12px 28px; border-radius:50px; background:#fff; color:#000; border:none; font-weight:700; cursor:pointer;">Я подтвердил</button></div>`;
         };
 
-        window.setStars = (n) => {
-            currentStars = n;
-            document.querySelectorAll('.star').forEach((s, i) => { if (i < n) s.classList.add('active'); else s.classList.remove('active'); });
-            checkForm();
-        };
+        window.setStars = (n) => { currentStars = n; document.querySelectorAll('.star').forEach((s, i) => { if (i < n) s.classList.add('active'); else s.classList.remove('active'); }); checkForm(); };
         window.setNickMode = (mode) => {
-            if (mode === 'anon') {
-                isCustomNick = false; btnAnon.classList.add('active'); btnCustom.classList.remove('active');
-                nickInput.disabled = true; nickInput.value = '';
-            } else {
-                isCustomNick = true; btnCustom.classList.add('active'); btnAnon.classList.remove('active');
-                nickInput.disabled = false;
-                if (tgUser && tgUser.first_name && !nickInput.value) nickInput.value = tgUser.first_name;
-                nickInput.focus();
-            }
+            if (mode === 'anon') { isCustomNick = false; btnAnon.classList.add('active'); btnCustom.classList.remove('active'); nickInput.disabled = true; nickInput.value = ''; }
+            else { isCustomNick = true; btnCustom.classList.add('active'); btnAnon.classList.remove('active'); nickInput.disabled = false; if (tgUser && tgUser.first_name && !nickInput.value) nickInput.value = tgUser.first_name; nickInput.focus(); }
             checkForm();
         };
-        window.checkForm = () => {
-            const ok = currentStars > 0 && reviewDesc.value.trim().length > 0 && (isCustomNick ? nickInput.value.trim().length > 0 : true);
-            if (ok) { submitBtn.classList.add('active'); submitBtn.disabled = false; }
-            else { submitBtn.classList.remove('active'); submitBtn.disabled = true; }
-        };
+        window.checkForm = () => { const ok = currentStars > 0 && reviewDesc.value.trim().length > 0 && (isCustomNick ? nickInput.value.trim().length > 0 : true); if (ok) { submitBtn.classList.add('active'); submitBtn.disabled = false; } else { submitBtn.classList.remove('active'); submitBtn.disabled = true; } };
         window.submitReview = async () => {
             if (submitBtn.disabled) return;
             submitBtn.innerHTML = 'Отправка...'; submitBtn.disabled = true;
             const author = isCustomNick ? nickInput.value.trim() : "аноним";
-            const newReview = {
-                author,
-                username: isCustomNick && tgUser ? tgUser.username : '',
-                photo_url: isCustomNick && tgUser ? tgUser.photo_url : '',
-                stars: currentStars,
-                text: reviewDesc.value.trim(),
-                date: new Date().toLocaleDateString('ru-RU')
-            };
+            const newReview = { author, username: isCustomNick && tgUser ? tgUser.username : '', photo_url: isCustomNick && tgUser ? tgUser.photo_url : '', stars: currentStars, text: reviewDesc.value.trim(), date: new Date().toLocaleDateString('ru-RU') };
             try {
                 const res = await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(newReview) });
                 if (!res.ok) throw new Error('Ошибка');
-                reviewForm.classList.remove('active');
-                currentStars = 0;
+                reviewForm.classList.remove('active'); currentStars = 0;
                 document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
-                reviewDesc.value = '';
-                setNickMode('anon');
-                await loadReviews();
+                reviewDesc.value = ''; setNickMode('anon'); await loadReviews();
             } catch (e) { alert('Не удалось отправить отзыв.'); }
             finally { submitBtn.innerHTML = 'отправить'; checkForm(); }
         };
