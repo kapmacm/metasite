@@ -7,7 +7,27 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container" style="padding-top: 30px;">
+    <canvas id="snow-canvas"></canvas>
+    <div class="garland">
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+        <div class="garland-bulb"></div>
+    </div>
+    <div class="snowflake-corner tl">❄️</div>
+    <div class="snowflake-corner tr">❄️</div>
+    <div class="snowflake-corner bl">🎄</div>
+    <div class="snowflake-corner br">🎁</div>
+
+    <div class="container" style="padding-top: 20px;">
         <a href="index.html" class="back-btn">← На главную</a>
         
         <div class="doc-container">
@@ -73,6 +93,25 @@
             <p>Подача заявки на получение статуса продавца означает полное и безоговорочное согласие со всеми пунктами настоящих Условий.</p>
         </div>
     </div>
-    <script src="script.js"></script>
+
+    <script>
+        (function initSnow() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let W, H, flakes = [];
+            function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+            resize(); window.addEventListener('resize', resize);
+            function makeFlake() { return { x: Math.random() * W, y: Math.random() * H - H, r: Math.random() * 2.5 + 1, speed: Math.random() * 0.6 + 0.3, drift: Math.random() * 0.6 - 0.3, opacity: Math.random() * 0.6 + 0.3 }; }
+            for (let i = 0; i < 90; i++) flakes.push(makeFlake());
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                flakes.forEach(f => { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`; ctx.shadowBlur = 6; ctx.shadowColor = 'rgba(255,255,255,0.6)'; ctx.fill(); ctx.shadowBlur = 0; });
+            }
+            function update() { flakes.forEach(f => { f.y += f.speed; f.x += f.drift; if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; } if (f.x > W + 10) f.x = -10; if (f.x < -10) f.x = W + 10; }); }
+            function loop() { draw(); update(); requestAnimationFrame(loop); }
+            loop();
+        })();
+    </script>
 </body>
 </html>
