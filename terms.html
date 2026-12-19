@@ -108,16 +108,76 @@
             const canvas = document.getElementById('snow-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            let W, H, flakes = [];
+            let W, H, flakes = [], piles = [];
+            const PILE_LIMIT = 3;
+
             function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
             resize(); window.addEventListener('resize', resize);
-            function makeFlake() { return { x: Math.random() * W, y: Math.random() * H - H, r: Math.random() * 2.5 + 1, speed: Math.random() * 0.6 + 0.3, drift: Math.random() * 0.6 - 0.3, opacity: Math.random() * 0.6 + 0.3 }; }
+
+            function makeFlake() {
+                return { x: Math.random() * W, y: Math.random() * H - H, r: Math.random() * 2.5 + 1, speed: Math.random() * 0.6 + 0.3, drift: Math.random() * 0.6 - 0.3, opacity: Math.random() * 0.6 + 0.3 };
+            }
             for (let i = 0; i < 90; i++) flakes.push(makeFlake());
+
+            function getSnowyElements() {
+                return document.querySelectorAll('.doc-container, .back-btn');
+            }
+
+            function getSnowSurfaces() {
+                const result = [];
+                const els = getSnowyElements();
+                els.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.width === 0 || rect.height === 0) return;
+                    if (rect.top > H || rect.bottom < 0) return;
+                    const style = window.getComputedStyle(el);
+                    const radius = parseFloat(style.borderTopLeftRadius) || 0;
+                    result.push({ x: rect.left, y: rect.top, w: rect.width, h: rect.height, r: Math.min(radius, rect.width / 2, rect.height / 2) });
+                });
+                return result;
+            }
+
+            function isOnSurface(f, surfaces) {
+                for (const s of surfaces) {
+                    if (f.x >= s.x && f.x <= s.x + s.w && f.y >= s.y - 2 && f.y <= s.y + 4) return s;
+                }
+                return null;
+            }
+
             function draw() {
                 ctx.clearRect(0, 0, W, H);
-                flakes.forEach(f => { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`; ctx.shadowBlur = 6; ctx.shadowColor = 'rgba(255,255,255,0.6)'; ctx.fill(); ctx.shadowBlur = 0; });
+                piles.forEach(p => {
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+                    ctx.shadowBlur = 4; ctx.shadowColor = 'rgba(255,255,255,0.5)'; ctx.fill(); ctx.shadowBlur = 0;
+                });
+                flakes.forEach(f => {
+                    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                    ctx.shadowBlur = 6; ctx.shadowColor = 'rgba(255,255,255,0.6)'; ctx.fill(); ctx.shadowBlur = 0;
+                });
             }
-            function update() { flakes.forEach(f => { f.y += f.speed; f.x += f.drift; if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; } if (f.x > W + 10) f.x = -10; if (f.x < -10) f.x = W + 10; }); }
+
+            function update() {
+                const surfaces = getSnowSurfaces();
+                flakes.forEach(f => {
+                    f.y += f.speed; f.x += f.drift;
+                    const surf = isOnSurface(f, surfaces);
+                    if (surf) {
+                        const pileCount = piles.filter(p => p.surface === surf).length;
+                        if (pileCount < PILE_LIMIT) {
+                            piles.push({ x: f.x, y: surf.y + (Math.random() * 2), r: f.r * 0.8, opacity: 0.9, surface: surf, createdAt: Date.now() });
+                        }
+                        f.y = -10; f.x = Math.random() * W; return;
+                    }
+                    if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+                    if (f.x > W + 10) f.x = -10;
+                    if (f.x < -10) f.x = W + 10;
+                });
+                const now = Date.now();
+                piles = piles.filter(p => now - p.createdAt < 15000);
+            }
+
             function loop() { draw(); update(); requestAnimationFrame(loop); }
             loop();
         })();
