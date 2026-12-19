@@ -22,13 +22,10 @@ body {
     overflow-x: hidden;
 }
 
-/* ===== СНЕГ НА ФОНЕ ===== */
 #snow-canvas {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     pointer-events: none;
     z-index: 1;
 }
@@ -42,7 +39,7 @@ body {
     z-index: 2;
 }
 
-/* ===== СУГРОБЧИК НА КАРТОЧКАХ ===== */
+/* ===== НАСТОЯЩИЕ СУГРОБЫ НА КАРТОЧКАХ ===== */
 .doc-container {
     position: relative;
     width: 100%;
@@ -51,28 +48,48 @@ body {
     border-radius: 20px;
     padding: 40px 30px;
     margin-bottom: 40px;
-    margin-top: 18px;
+    margin-top: 30px;
     box-shadow: 0 10px 30px rgba(255, 255, 255, 0.03);
     animation: glow 4s ease-in-out infinite;
 }
 
+/* Большой мягкий сугроб сверху */
 .doc-container::before {
     content: '';
     position: absolute;
-    top: -16px;
-    left: 15px;
-    right: 15px;
-    height: 22px;
+    top: -28px;
+    left: 10px;
+    right: 10px;
+    height: 40px;
     background:
-        radial-gradient(ellipse 22px 14px at 15px 100%, #ffffff 0%, #ffffff 45%, transparent 55%),
-        radial-gradient(ellipse 30px 16px at 55px 100%, #ffffff 0%, #ffffff 45%, transparent 55%),
-        radial-gradient(ellipse 26px 15px at 105px 100%, #ffffff 0%, #ffffff 45%, transparent 55%),
-        radial-gradient(ellipse 28px 16px at 160px 100%, #ffffff 0%, #ffffff 45%, transparent 55%),
-        radial-gradient(ellipse 24px 14px at 215px 100%, #ffffff 0%, #ffffff 45%, transparent 55%),
-        radial-gradient(ellipse 30px 16px at 275px 100%, #ffffff 0%, #ffffff 45%, transparent 55%);
+        radial-gradient(ellipse 40px 24px at 30px 100%, #ffffff 0%, #f0f0f0 50%, transparent 70%),
+        radial-gradient(ellipse 50px 28px at 90px 100%, #ffffff 0%, #f0f0f0 50%, transparent 70%),
+        radial-gradient(ellipse 45px 26px at 160px 100%, #ffffff 0%, #f0f0f0 50%, transparent 70%),
+        radial-gradient(ellipse 55px 30px at 240px 100%, #ffffff 0%, #f0f0f0 50%, transparent 70%),
+        radial-gradient(ellipse 40px 24px at 320px 100%, #ffffff 0%, #f0f0f0 50%, transparent 70%),
+        radial-gradient(ellipse 50px 28px at 400px 100%, #ffffff 0%, #f0f0f0 50%, transparent 70%);
     background-repeat: no-repeat;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
     pointer-events: none;
+    z-index: 3;
+}
+
+/* Второй слой сугроба для объёма */
+.doc-container::after {
+    content: '';
+    position: absolute;
+    top: -22px;
+    left: 25px;
+    right: 25px;
+    height: 30px;
+    background:
+        radial-gradient(ellipse 30px 18px at 40px 100%, #ffffff 0%, #e8e8e8 50%, transparent 70%),
+        radial-gradient(ellipse 35px 20px at 110px 100%, #ffffff 0%, #e8e8e8 50%, transparent 70%),
+        radial-gradient(ellipse 30px 18px at 190px 100%, #ffffff 0%, #e8e8e8 50%, transparent 70%),
+        radial-gradient(ellipse 38px 22px at 280px 100%, #ffffff 0%, #e8e8e8 50%, transparent 70%);
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 2;
 }
 
 .back-btn {
@@ -100,13 +117,11 @@ body {
 .doc-container li { margin-bottom: 8px; }
 .doc-container strong { color: #fff; }
 
-/* ===== НОВОГОДНЕЕ СВЕЧЕНИЕ ===== */
 @keyframes glow {
     0%, 100% { box-shadow: 0 10px 30px rgba(255, 255, 255, 0.03), 0 0 25px rgba(150, 200, 255, 0.08); }
     50% { box-shadow: 0 10px 30px rgba(255, 255, 255, 0.03), 0 0 35px rgba(150, 200, 255, 0.2); }
 }
 
-/* ===== СНЕЖИНКИ ПО УГЛАМ ===== */
 .snowflake-corner {
     position: fixed;
     font-size: 2.2rem;
@@ -128,10 +143,8 @@ body {
 /* ===== НЕОНОВЫЕ ГИРЛЯНДЫ ===== */
 .garland {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 60px;
+    top: 0; left: 0;
+    width: 100%; height: 60px;
     display: flex;
     justify-content: space-around;
     align-items: flex-start;
@@ -143,15 +156,10 @@ body {
 
 .garland-bulb {
     position: relative;
-    width: 14px;
-    height: 14px;
+    width: 14px; height: 14px;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #fff6d6, #ffb347 40%, #ff8c00 80%);
-    box-shadow:
-        0 0 8px #ffb347,
-        0 0 16px #ff9a2e,
-        0 0 28px #ff8c00,
-        0 0 40px rgba(255, 140, 0, 0.5);
+    box-shadow: 0 0 8px #ffb347, 0 0 16px #ff9a2e, 0 0 28px #ff8c00, 0 0 40px rgba(255, 140, 0, 0.5);
     animation: bulb-glow 2.5s ease-in-out infinite;
     margin-top: 6px;
     transform-origin: top center;
@@ -160,34 +168,17 @@ body {
 .garland-bulb::before {
     content: '';
     position: absolute;
-    top: -8px;
-    left: 50%;
+    top: -8px; left: 50%;
     transform: translateX(-50%);
-    width: 2px;
-    height: 10px;
+    width: 2px; height: 10px;
     background: #1a1a1a;
     border-radius: 2px;
 }
 
 @keyframes bulb-glow {
-    0%, 100% {
-        box-shadow:
-            0 0 8px #ffb347,
-            0 0 16px #ff9a2e,
-            0 0 28px #ff8c00,
-            0 0 40px rgba(255, 140, 0, 0.5);
-        opacity: 1;
-    }
-    50% {
-        box-shadow:
-            0 0 4px #ffb347,
-            0 0 10px #ff9a2e,
-            0 0 18px #ff8c00,
-            0 0 25px rgba(255, 140, 0, 0.35);
-        opacity: 0.8;
-    }
+    0%, 100% { box-shadow: 0 0 8px #ffb347, 0 0 16px #ff9a2e, 0 0 28px #ff8c00, 0 0 40px rgba(255, 140, 0, 0.5); opacity: 1; }
+    50% { box-shadow: 0 0 4px #ffb347, 0 0 10px #ff9a2e, 0 0 18px #ff8c00, 0 0 25px rgba(255, 140, 0, 0.35); opacity: 0.8; }
 }
-
 .garland-bulb:nth-child(1) { animation-delay: 0s; }
 .garland-bulb:nth-child(2) { animation-delay: 0.2s; }
 .garland-bulb:nth-child(3) { animation-delay: 0.4s; }
@@ -204,17 +195,15 @@ body {
 body::after {
     content: '';
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 120px;
+    top: 0; left: 0;
+    width: 100%; height: 120px;
     background: radial-gradient(ellipse at top, rgba(255, 180, 80, 0.18) 0%, transparent 70%);
     pointer-events: none;
     z-index: 99;
 }
 
 @media (max-width: 600px) {
-    .doc-container { padding: 25px 20px; }
+    .doc-container { padding: 25px 20px; margin-top: 25px; }
     .doc-container h1 { font-size: 1.4rem; }
     .snowflake-corner { font-size: 1.6rem; }
     .garland { height: 50px; }
