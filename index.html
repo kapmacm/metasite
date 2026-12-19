@@ -16,6 +16,7 @@
             --text-muted: #a0a0a0;
             --star-gold: #ffd700;
             --tg-blue: #229ED9;
+            --snow-height: 8px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; position: relative; }
@@ -26,38 +27,34 @@
         .container { max-width: 800px; margin: 0 auto; padding: 20px 20px 220px 20px; flex: 1; display: flex; flex-direction: column; align-items: center; width: 100%; position: relative; z-index: 2; }
 
         /* ===== ВЕРХНЯЯ ПАНЕЛЬ ===== */
-        .top-bar { width: 100%; display: flex; justify-content: flex-start; align-items: center; gap: 15px; margin-bottom: 40px; padding: 10px 0; }
+        .top-bar { width: 100%; display: flex; justify-content: flex-start; align-items: center; gap: 15px; margin-bottom: 40px; padding: 10px 0; position: relative; }
         .author-text { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
-        .top-avatar-wrap { position: relative; display: inline-block; }
+        .top-avatar-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; }
         .top-avatar-wrap::before {
             content: '';
             position: absolute;
-            top: -7px; left: -4px; right: -4px;
+            top: -10px; left: -2px; right: -2px;
             height: 16px;
-            background:
-                radial-gradient(ellipse 14px 9px at 10px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 16px 10px at 30px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 14px 9px at 48px 100%, #fff 0%, #eee 50%, transparent 70%);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0,30 Q10,5 25,12 Q40,2 55,10 Q70,4 85,14 Q95,20 100,30 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
             background-repeat: no-repeat;
             filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6));
             pointer-events: none;
             z-index: 3;
         }
-        .top-avatar { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--border-color); object-fit: cover; cursor: pointer; transition: transform 0.2s ease; background-color: #111; box-shadow: 0 0 15px rgba(150, 200, 255, 0.15); }
+        .top-avatar { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--border-color); object-fit: cover; cursor: pointer; transition: transform 0.2s ease; background-color: #111; box-shadow: 0 0 15px rgba(150, 200, 255, 0.15); position: relative; z-index: 2; }
         .top-avatar:active { transform: scale(0.9); }
 
         /* ===== ЛОГОТИП ===== */
         .logo-container { text-align: center; margin-bottom: 25px; animation: fadeInDown 0.8s ease-out; position: relative; }
-        .logo-wrapper { position: relative; display: inline-block; }
+        .logo-wrapper { position: relative; display: inline-block; width: 120px; height: 120px; }
         .logo-wrapper::before {
             content: '';
             position: absolute;
-            top: -14px; left: 0; right: 0;
-            height: 30px;
-            background:
-                radial-gradient(ellipse 35px 20px at 25px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 40px 22px at 75px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 38px 22px at 130px 100%, #fff 0%, #eee 50%, transparent 70%);
+            top: -18px; left: -5px; right: -5px;
+            height: 34px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 Q25,10 55,22 Q85,5 120,18 Q150,2 185,16 Q220,5 250,20 Q280,10 300,60 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
             background-repeat: no-repeat;
             filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
             pointer-events: none;
@@ -69,19 +66,16 @@
 
         .bio-text { text-align: center; color: var(--text-muted); font-size: 1rem; margin-bottom: 40px; max-width: 650px; }
 
-        /* ===== КНОПКИ С БОЛЬШИМИ СУГРОБАМИ ===== */
-        .main-btn { position: relative; display: inline-block; background-color: #000000; color: #ffffff; font-size: 1.2rem; font-weight: 600; padding: 16px 55px; border: 2px solid var(--border-color); border-radius: 50px; text-decoration: none; cursor: pointer; transition: all 0.15s ease; margin-bottom: 55px; box-shadow: 0 4px 15px rgba(0,0,0,0.6), 0 0 20px rgba(150,200,255,0.1); }
+        /* ===== КНОПКИ С РЕАЛИСТИЧНЫМИ СУГРОБАМИ ===== */
+        .main-btn { position: relative; display: inline-block; background-color: #000000; color: #ffffff; font-size: 1.2rem; font-weight: 600; padding: 16px 55px; border: 2px solid var(--border-color); border-radius: 50px; text-decoration: none; cursor: pointer; transition: all 0.15s ease; margin-bottom: 60px; box-shadow: 0 4px 15px rgba(0,0,0,0.6), 0 0 20px rgba(150,200,255,0.1); }
         .main-btn::before {
             content: '';
             position: absolute;
-            top: -16px; left: 10px; right: 10px;
-            height: 26px;
-            background:
-                radial-gradient(ellipse 25px 15px at 25px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 30px 18px at 70px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 28px 17px at 125px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 32px 19px at 185px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 26px 16px at 240px 100%, #fff 0%, #eee 50%, transparent 70%);
+            top: calc(-1 * var(--snow-height) - 12px);
+            left: 8px; right: 8px;
+            height: 28px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 50' preserveAspectRatio='none'%3E%3Cpath d='M0,50 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,50 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
             background-repeat: no-repeat;
             filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
             pointer-events: none;
@@ -94,13 +88,11 @@
         .doc-link::before {
             content: '';
             position: absolute;
-            top: -14px; left: 12px; right: 12px;
-            height: 22px;
-            background:
-                radial-gradient(ellipse 22px 13px at 22px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 26px 15px at 65px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 24px 14px at 115px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 28px 16px at 165px 100%, #fff 0%, #eee 50%, transparent 70%);
+            top: calc(-1 * var(--snow-height) - 10px);
+            left: 10px; right: 10px;
+            height: 24px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath d='M0,40 Q25,8 55,18 Q90,4 125,15 Q160,2 195,14 Q230,5 260,18 Q285,10 300,40 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
             background-repeat: no-repeat;
             filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6));
             pointer-events: none;
@@ -111,39 +103,33 @@
         /* ===== МОДАЛКА ===== */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
         .modal-overlay.active { display: flex; }
-        .modal-content { position: relative; background-color: #000; border: 2px solid var(--border-color); border-radius: 20px; padding: 30px 20px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 0 30px rgba(150, 200, 255, 0.15); margin-top: 20px; }
+        .modal-content { position: relative; background-color: #000; border: 2px solid var(--border-color); border-radius: 20px; padding: 40px 20px 30px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 0 30px rgba(150, 200, 255, 0.15); margin-top: 30px; }
         .modal-content::before {
             content: '';
             position: absolute;
-            top: -22px; left: 15px; right: 15px;
-            height: 32px;
-            background:
-                radial-gradient(ellipse 30px 18px at 30px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 35px 20px at 85px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 32px 19px at 145px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 36px 21px at 205px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 30px 18px at 260px 100%, #fff 0%, #eee 50%, transparent 70%);
+            top: -24px; left: 10px; right: 10px;
+            height: 36px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,60 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
             background-repeat: no-repeat;
             filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
             pointer-events: none;
             z-index: 3;
         }
-        .profile-avatar-wrap { position: relative; display: inline-block; margin-bottom: 15px; }
+        .profile-avatar-wrap { position: relative; display: inline-block; width: 100px; height: 100px; margin-bottom: 15px; }
         .profile-avatar-wrap::before {
             content: '';
             position: absolute;
-            top: -12px; left: 0; right: 0;
-            height: 22px;
-            background:
-                radial-gradient(ellipse 24px 14px at 22px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 28px 16px at 70px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 26px 15px at 118px 100%, #fff 0%, #eee 50%, transparent 70%);
+            top: -18px; left: -8px; right: -8px;
+            height: 28px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M0,50 Q20,10 45,18 Q70,4 100,14 Q130,4 160,18 Q180,25 200,50 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
             background-repeat: no-repeat;
             filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6));
             pointer-events: none;
             z-index: 3;
         }
-        .profile-avatar { width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--border-color); object-fit: cover; box-shadow: 0 0 20px rgba(150, 200, 255, 0.2); position: relative; z-index: 2; }
+        .profile-avatar { width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--border-color); object-fit: cover; box-shadow: 0 0 20px rgba(150, 200, 255, 0.2); position: relative; z-index: 2; display: block; }
         .profile-nick { font-size: 1.3rem; font-weight: 800; margin-bottom: 5px; }
         .profile-username { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-decoration: none; display: inline-block; margin-bottom: 25px; }
         .btn-reviews { display: block; width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 12px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; }
@@ -151,34 +137,29 @@
         /* ===== ОТЗЫВЫ ===== */
         .reviews-page { display: none; width: 100%; flex-direction: column; align-items: center; }
         .reviews-page.active { display: flex; }
-        .btn-leave-review { width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 15px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 40px; position: relative; }
+        .btn-leave-review { width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 15px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 50px; position: relative; }
         .btn-leave-review::before {
             content: '';
             position: absolute;
-            top: -16px; left: 15px; right: 15px;
-            height: 26px;
-            background:
-                radial-gradient(ellipse 26px 15px at 26px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 30px 18px at 75px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 28px 17px at 130px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 32px 19px at 190px 100%, #fff 0%, #eee 50%, transparent 70%);
+            top: calc(-1 * var(--snow-height) - 12px);
+            left: 10px; right: 10px;
+            height: 28px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 50' preserveAspectRatio='none'%3E%3Cpath d='M0,50 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,50 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
             background-repeat: no-repeat;
             filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
             pointer-events: none;
             z-index: 3;
         }
 
-        .review-form { display: none; width: 100%; background: #000; border: 2px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 40px; flex-direction: column; gap: 15px; position: relative; }
+        .review-form { display: none; width: 100%; background: #000; border: 2px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 50px; flex-direction: column; gap: 15px; position: relative; }
         .review-form::before {
             content: '';
             position: absolute;
-            top: -20px; left: 15px; right: 15px;
-            height: 30px;
-            background:
-                radial-gradient(ellipse 28px 16px at 28px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 32px 18px at 80px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 30px 17px at 140px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 34px 20px at 205px 100%, #fff 0%, #eee 50%, transparent 70%);
+            top: -26px; left: 10px; right: 10px;
+            height: 36px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,60 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
             background-repeat: no-repeat;
             filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
             pointer-events: none;
@@ -197,18 +178,15 @@
         .btn-submit { width: 100%; padding: 15px; border-radius: 12px; border: 2px solid #333; background: #000; color: #666; font-size: 1rem; font-weight: 600; cursor: not-allowed; transition: 0.2s; }
         .btn-submit.active { border-color: #fff; color: #fff; cursor: pointer; }
 
-        .reviews-list { width: 100%; display: flex; flex-direction: column; gap: 30px; }
+        .reviews-list { width: 100%; display: flex; flex-direction: column; gap: 40px; }
         .review-card { position: relative; background: #000; border: 2px solid var(--border-color); border-radius: 16px; padding: 20px; text-align: left; box-shadow: 0 0 15px rgba(150, 200, 255, 0.08); }
         .review-card::before {
             content: '';
             position: absolute;
-            top: -18px; left: 15px; right: 15px;
-            height: 28px;
-            background:
-                radial-gradient(ellipse 28px 16px at 28px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 32px 18px at 80px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 30px 17px at 140px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 34px 20px at 205px 100%, #fff 0%, #eee 50%, transparent 70%);
+            top: -22px; left: 10px; right: 10px;
+            height: 32px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,60 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
             background-repeat: no-repeat;
             filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
             pointer-events: none;
@@ -242,13 +220,10 @@
         .player::before {
             content: '';
             position: absolute;
-            top: -16px; left: 20px; right: 20px;
-            height: 26px;
-            background:
-                radial-gradient(ellipse 26px 15px at 26px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 30px 18px at 75px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 28px 17px at 130px 100%, #fff 0%, #eee 50%, transparent 70%),
-                radial-gradient(ellipse 32px 19px at 190px 100%, #fff 0%, #eee 50%, transparent 70%);
+            top: -22px; left: 15px; right: 15px;
+            height: 30px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 50' preserveAspectRatio='none'%3E%3Cpath d='M0,50 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,50 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
             background-repeat: no-repeat;
             filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
             pointer-events: none;
@@ -275,7 +250,7 @@
         .player-time { font-size: 0.7rem; color: #888; font-variant-numeric: tabular-nums; }
 
         /* ===== МАГАЗИН ===== */
-        .shop-modal .modal-content { max-width: 440px; padding: 30px 25px; }
+        .shop-modal .modal-content { max-width: 440px; padding: 40px 25px 30px; }
         .shop-modal-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 20px; letter-spacing: 1px; text-transform: uppercase; }
         .shop-option-btn { display: block; width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 18px; border-radius: 14px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.15s ease; margin-bottom: 12px; }
         .shop-option-btn:active { transform: scale(0.95); }
@@ -323,6 +298,7 @@
         @media (max-width: 600px) {
             .project-name { font-size: 1.8rem; }
             .logo-img { width: 100px; height: 100px; }
+            .logo-wrapper { width: 100px; height: 100px; }
             .main-btn { padding: 14px 40px; font-size: 1.1rem; }
             .player { max-width: none; left: 15px; right: 15px; transform: none; width: auto; }
             .snowflake-corner { font-size: 1.6rem; }
@@ -481,21 +457,121 @@
 
         const BOT_URL = "https://t.me/metashoping_bot";
 
-        // ============== СНЕГ ==============
+        // ============== СНЕГ С НАКОПЛЕНИЕМ ==============
         (function initSnow() {
             const canvas = document.getElementById('snow-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            let W, H, flakes = [];
+            let W, H, flakes = [], piles = [];
+            const PILE_LIMIT = 3; // сколько снежинок может накопиться на элементе
+
             function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
             resize(); window.addEventListener('resize', resize);
-            function makeFlake() { return { x: Math.random() * W, y: Math.random() * H - H, r: Math.random() * 2.5 + 1, speed: Math.random() * 0.6 + 0.3, drift: Math.random() * 0.6 - 0.3, opacity: Math.random() * 0.6 + 0.3 }; }
+
+            function makeFlake() {
+                return {
+                    x: Math.random() * W, y: Math.random() * H - H,
+                    r: Math.random() * 2.5 + 1,
+                    speed: Math.random() * 0.6 + 0.3,
+                    drift: Math.random() * 0.6 - 0.3,
+                    opacity: Math.random() * 0.6 + 0.3
+                };
+            }
             for (let i = 0; i < 90; i++) flakes.push(makeFlake());
+
+            // Определяем, на какие элементы может лечь снег
+            function getSnowyElements() {
+                return document.querySelectorAll('.main-btn, .doc-link, .doc-container, .modal-content, .review-card, .btn-leave-review, .review-form, .player, .top-avatar, .logo-img, .profile-avatar, .shop-option-btn, .country-btn');
+            }
+
+            function getSnowSurfaces() {
+                const result = [];
+                const els = getSnowyElements();
+                els.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.width === 0 || rect.height === 0) return;
+                    if (rect.top > H || rect.bottom < 0) return; // не в зоне видимости
+                    const style = window.getComputedStyle(el);
+                    const radius = parseFloat(style.borderTopLeftRadius) || 0;
+                    result.push({
+                        x: rect.left, y: rect.top, w: rect.width, h: rect.height,
+                        r: Math.min(radius, rect.width / 2, rect.height / 2)
+                    });
+                });
+                return result;
+            }
+
+            function isOnSurface(f, surfaces) {
+                for (const s of surfaces) {
+                    if (f.x >= s.x && f.x <= s.x + s.w && f.y >= s.y - 2 && f.y <= s.y + 4) return s;
+                }
+                return null;
+            }
+
             function draw() {
                 ctx.clearRect(0, 0, W, H);
-                flakes.forEach(f => { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`; ctx.shadowBlur = 6; ctx.shadowColor = 'rgba(255,255,255,0.6)'; ctx.fill(); ctx.shadowBlur = 0; });
+
+                // Накопления
+                piles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+                    ctx.shadowBlur = 4;
+                    ctx.shadowColor = 'rgba(255,255,255,0.5)';
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                });
+
+                // Летящие снежинки
+                flakes.forEach(f => {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                    ctx.shadowBlur = 6;
+                    ctx.shadowColor = 'rgba(255,255,255,0.6)';
+                    ctx.fill();
+                    ctx.shadowBlur = 0;
+                });
             }
-            function update() { flakes.forEach(f => { f.y += f.speed; f.x += f.drift; if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; } if (f.x > W + 10) f.x = -10; if (f.x < -10) f.x = W + 10; }); }
+
+            function update() {
+                const surfaces = getSnowSurfaces();
+
+                flakes.forEach(f => {
+                    f.y += f.speed;
+                    f.x += f.drift;
+
+                    // Проверяем, попала ли снежинка на поверхность
+                    const surf = isOnSurface(f, surfaces);
+                    if (surf) {
+                        // Ограничиваем количество снега на одном элементе
+                        const pileCount = piles.filter(p => p.surface === surf).length;
+                        if (pileCount < PILE_LIMIT) {
+                            piles.push({
+                                x: f.x,
+                                y: surf.y + (Math.random() * 2),
+                                r: f.r * 0.8,
+                                opacity: 0.9,
+                                surface: surf,
+                                createdAt: Date.now()
+                            });
+                        }
+                        // Снежинка исчезает и возрождается сверху
+                        f.y = -10;
+                        f.x = Math.random() * W;
+                        return;
+                    }
+
+                    if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+                    if (f.x > W + 10) f.x = -10;
+                    if (f.x < -10) f.x = W + 10;
+                });
+
+                // Удаляем старые накопления (живут 15 секунд)
+                const now = Date.now();
+                piles = piles.filter(p => now - p.createdAt < 15000);
+            }
+
             function loop() { draw(); update(); requestAnimationFrame(loop); }
             loop();
         })();
