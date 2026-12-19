@@ -16,7 +16,6 @@
             --text-muted: #a0a0a0;
             --star-gold: #ffd700;
             --tg-blue: #229ED9;
-            --snow-height: 8px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; position: relative; }
@@ -29,107 +28,134 @@
         /* ===== ВЕРХНЯЯ ПАНЕЛЬ ===== */
         .top-bar { width: 100%; display: flex; justify-content: flex-start; align-items: center; gap: 15px; margin-bottom: 40px; padding: 10px 0; position: relative; }
         .author-text { font-weight: 800; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
-        .top-avatar-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 45px; height: 45px; }
-        .top-avatar-wrap::before {
-            content: '';
-            position: absolute;
-            top: -10px; left: -2px; right: -2px;
-            height: 16px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0,30 Q10,5 25,12 Q40,2 55,10 Q70,4 85,14 Q95,20 100,30 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-            background-size: 100% 100%;
+        .top-avatar-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+        .top-avatar {
+            width: 55px; height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            border: 2px solid var(--border-color);
+            background-color: #111;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L100,0 L100,15 Q85,28 70,20 Q55,12 40,22 Q25,30 10,18 Q5,14 0,18 Z' fill='%23ffffff'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6));
-            pointer-events: none;
-            z-index: 3;
+            background-position: top center;
+            background-size: 100% 18px;
+            box-shadow: 0 0 15px rgba(150, 200, 255, 0.15);
+            padding: 0;
+            display: block;
         }
-        .top-avatar { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--border-color); object-fit: cover; cursor: pointer; transition: transform 0.2s ease; background-color: #111; box-shadow: 0 0 15px rgba(150, 200, 255, 0.15); position: relative; z-index: 2; }
+        /* Для картинки внутри - отдельный слой фона не нужен, но чтобы сугроб был виден */
+        .top-avatar { background-blend-mode: normal; }
         .top-avatar:active { transform: scale(0.9); }
 
         /* ===== ЛОГОТИП ===== */
         .logo-container { text-align: center; margin-bottom: 25px; animation: fadeInDown 0.8s ease-out; position: relative; }
-        .logo-wrapper { position: relative; display: inline-block; width: 120px; height: 120px; }
-        .logo-wrapper::before {
-            content: '';
-            position: absolute;
-            top: -18px; left: -5px; right: -5px;
-            height: 34px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 Q25,10 55,22 Q85,5 120,18 Q150,2 185,16 Q220,5 250,20 Q280,10 300,60 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-            background-size: 100% 100%;
+        .logo-wrapper { position: relative; display: inline-block; }
+        .logo-img {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 0 25px rgba(150, 200, 255, 0.2);
+            margin-bottom: 20px;
+            background-color: #111;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L200,0 L200,25 Q170,45 140,35 Q110,25 80,40 Q50,55 20,35 Q10,28 0,32 Z' fill='%23ffffff'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
-            pointer-events: none;
-            z-index: 3;
+            background-position: top center;
+            background-size: 100% 28px;
         }
-        .logo-img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-color); box-shadow: 0 0 25px rgba(150, 200, 255, 0.2); margin-bottom: 20px; background-color: #111; position: relative; z-index: 2; }
         .project-name { font-size: 2.4rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; position: relative; display: inline-block; }
         .project-name::after { content: '❄'; font-size: 1.2rem; position: absolute; right: -30px; top: -5px; opacity: 0.6; animation: float 4s ease-in-out infinite; }
 
         .bio-text { text-align: center; color: var(--text-muted); font-size: 1rem; margin-bottom: 40px; max-width: 650px; }
 
-        /* ===== КНОПКИ С РЕАЛИСТИЧНЫМИ СУГРОБАМИ ===== */
-        .main-btn { position: relative; display: inline-block; background-color: #000000; color: #ffffff; font-size: 1.2rem; font-weight: 600; padding: 16px 55px; border: 2px solid var(--border-color); border-radius: 50px; text-decoration: none; cursor: pointer; transition: all 0.15s ease; margin-bottom: 60px; box-shadow: 0 4px 15px rgba(0,0,0,0.6), 0 0 20px rgba(150,200,255,0.1); }
-        .main-btn::before {
-            content: '';
-            position: absolute;
-            top: calc(-1 * var(--snow-height) - 12px);
-            left: 8px; right: 8px;
-            height: 28px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 50' preserveAspectRatio='none'%3E%3Cpath d='M0,50 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,50 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-            background-size: 100% 100%;
+        /* ===== КНОПКИ С СУГРОБОМ ВНУТРИ ===== */
+        .main-btn {
+            position: relative;
+            display: inline-block;
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 22px 55px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            margin-bottom: 55px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6), 0 0 20px rgba(150,200,255,0.1);
+            overflow: hidden;
+            background-color: #000;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L400,0 L400,30 Q360,55 320,40 Q280,25 240,45 Q200,60 160,42 Q120,25 80,45 Q40,58 0,35 Z' fill='%23ffffff'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
-            pointer-events: none;
-            z-index: 3;
+            background-position: top center;
+            background-size: 100% 22px;
         }
         .main-btn:active { transform: scale(0.94); }
 
         .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px 15px; width: 100%; max-width: 700px; margin-top: 35px; }
-        .doc-link { position: relative; background-color: var(--card-bg); padding: 16px; border-radius: 12px; text-decoration: none; color: var(--text-color); border: 2px solid var(--border-color); transition: all 0.15s ease; text-align: center; font-weight: 600; font-size: 0.9rem; box-shadow: 0 0 15px rgba(150, 200, 255, 0.08); }
-        .doc-link::before {
-            content: '';
-            position: absolute;
-            top: calc(-1 * var(--snow-height) - 10px);
-            left: 10px; right: 10px;
-            height: 24px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath d='M0,40 Q25,8 55,18 Q90,4 125,15 Q160,2 195,14 Q230,5 260,18 Q285,10 300,40 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-            background-size: 100% 100%;
+        .doc-link {
+            position: relative;
+            padding: 22px 16px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            transition: all 0.15s ease;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 0 15px rgba(150, 200, 255, 0.08);
+            overflow: hidden;
+            background-color: #000;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 50' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L300,0 L300,25 Q260,45 220,35 Q180,25 140,40 Q100,55 60,35 Q30,22 0,30 Z' fill='%23ffffff'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6));
-            pointer-events: none;
-            z-index: 3;
+            background-position: top center;
+            background-size: 100% 18px;
         }
         .doc-link:active { transform: scale(0.94); }
 
         /* ===== МОДАЛКА ===== */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
         .modal-overlay.active { display: flex; }
-        .modal-content { position: relative; background-color: #000; border: 2px solid var(--border-color); border-radius: 20px; padding: 40px 20px 30px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 0 30px rgba(150, 200, 255, 0.15); margin-top: 30px; }
-        .modal-content::before {
-            content: '';
-            position: absolute;
-            top: -24px; left: 10px; right: 10px;
-            height: 36px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,60 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-            background-size: 100% 100%;
+        .modal-content {
+            position: relative;
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 50px 20px 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(150, 200, 255, 0.15);
+            margin-top: 20px;
+            overflow: hidden;
+            background-color: #000;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L400,0 L400,30 Q360,55 320,40 Q280,25 240,45 Q200,60 160,42 Q120,25 80,45 Q40,58 0,35 Z' fill='%23ffffff'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
-            pointer-events: none;
-            z-index: 3;
+            background-position: top center;
+            background-size: 100% 26px;
         }
-        .profile-avatar-wrap { position: relative; display: inline-block; width: 100px; height: 100px; margin-bottom: 15px; }
-        .profile-avatar-wrap::before {
-            content: '';
-            position: absolute;
-            top: -18px; left: -8px; right: -8px;
-            height: 28px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M0,50 Q20,10 45,18 Q70,4 100,14 Q130,4 160,18 Q180,25 200,50 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-            background-size: 100% 100%;
+        .profile-avatar-wrap { position: relative; display: inline-block; margin-bottom: 15px; }
+        .profile-avatar {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            object-fit: cover;
+            box-shadow: 0 0 20px rgba(150, 200, 255, 0.2);
+            display: block;
+            background-color: #111;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L200,0 L200,25 Q170,45 140,35 Q110,25 80,40 Q50,55 20,35 Q10,28 0,32 Z' fill='%23ffffff'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            filter: drop-shadow(0 3px 4px rgba(0,0,0,0.6));
-            pointer-events: none;
-            z-index: 3;
+            background-position: top center;
+            background-size: 100% 25px;
         }
-        .profile-avatar { width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--border-color); object-fit: cover; box-shadow: 0 0 20px rgba(150, 200, 255, 0.2); position: relative; z-index: 2; display: block; }
         .profile-nick { font-size: 1.3rem; font-weight: 800; margin-bottom: 5px; }
         .profile-username { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-decoration: none; display: inline-block; margin-bottom: 25px; }
         .btn-reviews { display: block; width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 12px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; }
@@ -137,33 +163,43 @@
         /* ===== ОТЗЫВЫ ===== */
         .reviews-page { display: none; width: 100%; flex-direction: column; align-items: center; }
         .reviews-page.active { display: flex; }
-        .btn-leave-review { width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 15px; border-radius: 12px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-bottom: 50px; position: relative; }
-        .btn-leave-review::before {
-            content: '';
-            position: absolute;
-            top: calc(-1 * var(--snow-height) - 12px);
-            left: 10px; right: 10px;
-            height: 28px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 50' preserveAspectRatio='none'%3E%3Cpath d='M0,50 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,50 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-            background-size: 100% 100%;
+        .btn-leave-review {
+            width: 100%;
+            color: #fff;
+            border: 2px solid var(--border-color);
+            padding: 22px 15px 15px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 45px;
+            position: relative;
+            overflow: hidden;
+            background-color: #000;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L400,0 L400,30 Q360,55 320,40 Q280,25 240,45 Q200,60 160,42 Q120,25 80,45 Q40,58 0,35 Z' fill='%23ffffff'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
-            pointer-events: none;
-            z-index: 3;
+            background-position: top center;
+            background-size: 100% 22px;
         }
 
-        .review-form { display: none; width: 100%; background: #000; border: 2px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 50px; flex-direction: column; gap: 15px; position: relative; }
-        .review-form::before {
-            content: '';
-            position: absolute;
-            top: -26px; left: 10px; right: 10px;
-            height: 36px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,60 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-            background-size: 100% 100%;
+        .review-form {
+            display: none;
+            width: 100%;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px 20px 20px;
+            margin-bottom: 45px;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+            background-color: #000;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L400,0 L400,30 Q360,55 320,40 Q280,25 240,45 Q200,60 160,42 Q120,25 80,45 Q40,58 0,35 Z' fill='%23ffffff'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
-            pointer-events: none;
-            z-index: 3;
+            background-position: top center;
+            background-size: 100% 26px;
         }
         .review-form.active { display: flex; }
         .stars-selector { display: flex; justify-content: center; gap: 10px; font-size: 2rem; cursor: pointer; }
@@ -179,18 +215,20 @@
         .btn-submit.active { border-color: #fff; color: #fff; cursor: pointer; }
 
         .reviews-list { width: 100%; display: flex; flex-direction: column; gap: 40px; }
-        .review-card { position: relative; background: #000; border: 2px solid var(--border-color); border-radius: 16px; padding: 20px; text-align: left; box-shadow: 0 0 15px rgba(150, 200, 255, 0.08); }
-        .review-card::before {
-            content: '';
-            position: absolute;
-            top: -22px; left: 10px; right: 10px;
-            height: 32px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0,60 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,60 Z' fill='%23ffffff'/%3E%3C/svg%3E");
-            background-size: 100% 100%;
+        .review-card {
+            position: relative;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px 20px 20px;
+            text-align: left;
+            box-shadow: 0 0 15px rgba(150, 200, 255, 0.08);
+            overflow: hidden;
+            background-color: #000;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L400,0 L400,30 Q360,55 320,40 Q280,25 240,45 Q200,60 160,42 Q120,25 80,45 Q40,58 0,35 Z' fill='%23ffffff'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
-            pointer-events: none;
-            z-index: 3;
+            background-position: top center;
+            background-size: 100% 26px;
         }
         .review-header { display: flex; justify-content: space-between; margin-bottom: 10px; align-items: center; gap: 10px; }
         .review-author-wrap { display: flex; align-items: center; gap: 10px; }
@@ -216,16 +254,35 @@
         .auth-btn svg { width: 26px; height: 26px; }
 
         /* ===== ПЛЕЕР ===== */
-        .player { position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: calc(100% - 30px); max-width: 460px; background: rgba(15, 15, 15, 0.92); backdrop-filter: blur(10px); border: 1px solid #333; border-radius: 18px; padding: 12px 15px; display: flex; align-items: center; gap: 12px; z-index: 200; box-shadow: 0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(150,200,255,0.1); }
+        .player {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 460px;
+            background: rgba(15, 15, 15, 0.92);
+            backdrop-filter: blur(10px);
+            border: 1px solid #333;
+            border-radius: 18px;
+            padding: 28px 15px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 200;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.7), 0 0 20px rgba(150,200,255,0.1);
+            overflow: hidden;
+        }
         .player::before {
             content: '';
             position: absolute;
-            top: -22px; left: 15px; right: 15px;
-            height: 30px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 50' preserveAspectRatio='none'%3E%3Cpath d='M0,50 Q30,10 65,22 Q100,5 140,18 Q180,2 220,16 Q260,5 295,20 Q330,10 365,25 Q385,35 400,50 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+            top: 0; left: 0;
+            width: 100%;
+            height: 22px;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 50' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L400,0 L400,25 Q360,45 320,35 Q280,25 240,40 Q200,55 160,40 Q120,25 80,42 Q40,52 0,32 Z' fill='%23ffffff'/%3E%3C/svg%3E");
             background-size: 100% 100%;
             background-repeat: no-repeat;
-            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6));
             pointer-events: none;
             z-index: 3;
         }
@@ -250,7 +307,7 @@
         .player-time { font-size: 0.7rem; color: #888; font-variant-numeric: tabular-nums; }
 
         /* ===== МАГАЗИН ===== */
-        .shop-modal .modal-content { max-width: 440px; padding: 40px 25px 30px; }
+        .shop-modal .modal-content { max-width: 440px; padding: 50px 25px 30px; }
         .shop-modal-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 20px; letter-spacing: 1px; text-transform: uppercase; }
         .shop-option-btn { display: block; width: 100%; background: #000; color: #fff; border: 2px solid var(--border-color); padding: 18px; border-radius: 14px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.15s ease; margin-bottom: 12px; }
         .shop-option-btn:active { transform: scale(0.95); }
@@ -273,7 +330,7 @@
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-8px) rotate(8deg); } }
 
-        /* ===== НЕОНОВЫЕ ГИРЛЯНДЫ ===== */
+        /* ===== ГИРЛЯНДЫ ===== */
         .garland { position: fixed; top: 0; left: 0; width: 100%; height: 60px; display: flex; justify-content: space-around; align-items: flex-start; pointer-events: none; z-index: 100; padding: 0 10px; box-sizing: border-box; }
         .garland-bulb { position: relative; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6d6, #ffb347 40%, #ff8c00 80%); box-shadow: 0 0 8px #ffb347, 0 0 16px #ff9a2e, 0 0 28px #ff8c00, 0 0 40px rgba(255, 140, 0, 0.5); animation: bulb-glow 2.5s ease-in-out infinite; margin-top: 6px; transform-origin: top center; }
         .garland-bulb::before { content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 2px; height: 10px; background: #1a1a1a; border-radius: 2px; }
@@ -298,8 +355,7 @@
         @media (max-width: 600px) {
             .project-name { font-size: 1.8rem; }
             .logo-img { width: 100px; height: 100px; }
-            .logo-wrapper { width: 100px; height: 100px; }
-            .main-btn { padding: 14px 40px; font-size: 1.1rem; }
+            .main-btn { padding: 20px 40px 14px; font-size: 1.1rem; }
             .player { max-width: none; left: 15px; right: 15px; transform: none; width: auto; }
             .snowflake-corner { font-size: 1.6rem; }
             .garland { height: 50px; }
@@ -331,7 +387,6 @@
     <div class="snowflake-corner bl">🎄</div>
     <div class="snowflake-corner br">🎁</div>
 
-    <!-- Модалка профиля автора -->
     <div class="modal-overlay" id="profileModal">
         <div class="modal-content">
             <div class="profile-avatar-wrap">
@@ -343,7 +398,6 @@
         </div>
     </div>
 
-    <!-- Модалка магазина -->
     <div class="modal-overlay shop-modal" id="shopModal">
         <div class="modal-content">
             <div class="shop-modal-title">Магазин</div>
@@ -353,7 +407,6 @@
         </div>
     </div>
 
-    <!-- Блюр входа -->
     <div class="auth-overlay" id="authOverlay">
         <button class="auth-btn" onclick="loginWithTelegram()">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
@@ -457,126 +510,44 @@
 
         const BOT_URL = "https://t.me/metashoping_bot";
 
-        // ============== СНЕГ С НАКОПЛЕНИЕМ ==============
+        // ============== СНЕГ (без накопления) ==============
         (function initSnow() {
             const canvas = document.getElementById('snow-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            let W, H, flakes = [], piles = [];
-            const PILE_LIMIT = 3; // сколько снежинок может накопиться на элементе
+            let W, H, flakes = [];
 
             function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
             resize(); window.addEventListener('resize', resize);
 
             function makeFlake() {
-                return {
-                    x: Math.random() * W, y: Math.random() * H - H,
-                    r: Math.random() * 2.5 + 1,
-                    speed: Math.random() * 0.6 + 0.3,
-                    drift: Math.random() * 0.6 - 0.3,
-                    opacity: Math.random() * 0.6 + 0.3
-                };
+                return { x: Math.random() * W, y: Math.random() * H - H, r: Math.random() * 2.5 + 1, speed: Math.random() * 0.6 + 0.3, drift: Math.random() * 0.6 - 0.3, opacity: Math.random() * 0.6 + 0.3 };
             }
             for (let i = 0; i < 90; i++) flakes.push(makeFlake());
 
-            // Определяем, на какие элементы может лечь снег
-            function getSnowyElements() {
-                return document.querySelectorAll('.main-btn, .doc-link, .doc-container, .modal-content, .review-card, .btn-leave-review, .review-form, .player, .top-avatar, .logo-img, .profile-avatar, .shop-option-btn, .country-btn');
-            }
-
-            function getSnowSurfaces() {
-                const result = [];
-                const els = getSnowyElements();
-                els.forEach(el => {
-                    const rect = el.getBoundingClientRect();
-                    if (rect.width === 0 || rect.height === 0) return;
-                    if (rect.top > H || rect.bottom < 0) return; // не в зоне видимости
-                    const style = window.getComputedStyle(el);
-                    const radius = parseFloat(style.borderTopLeftRadius) || 0;
-                    result.push({
-                        x: rect.left, y: rect.top, w: rect.width, h: rect.height,
-                        r: Math.min(radius, rect.width / 2, rect.height / 2)
-                    });
-                });
-                return result;
-            }
-
-            function isOnSurface(f, surfaces) {
-                for (const s of surfaces) {
-                    if (f.x >= s.x && f.x <= s.x + s.w && f.y >= s.y - 2 && f.y <= s.y + 4) return s;
-                }
-                return null;
-            }
-
             function draw() {
                 ctx.clearRect(0, 0, W, H);
-
-                // Накопления
-                piles.forEach(p => {
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
-                    ctx.shadowBlur = 4;
-                    ctx.shadowColor = 'rgba(255,255,255,0.5)';
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
-                });
-
-                // Летящие снежинки
                 flakes.forEach(f => {
-                    ctx.beginPath();
-                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
                     ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-                    ctx.shadowBlur = 6;
-                    ctx.shadowColor = 'rgba(255,255,255,0.6)';
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
+                    ctx.shadowBlur = 6; ctx.shadowColor = 'rgba(255,255,255,0.6)'; ctx.fill(); ctx.shadowBlur = 0;
                 });
             }
 
             function update() {
-                const surfaces = getSnowSurfaces();
-
                 flakes.forEach(f => {
-                    f.y += f.speed;
-                    f.x += f.drift;
-
-                    // Проверяем, попала ли снежинка на поверхность
-                    const surf = isOnSurface(f, surfaces);
-                    if (surf) {
-                        // Ограничиваем количество снега на одном элементе
-                        const pileCount = piles.filter(p => p.surface === surf).length;
-                        if (pileCount < PILE_LIMIT) {
-                            piles.push({
-                                x: f.x,
-                                y: surf.y + (Math.random() * 2),
-                                r: f.r * 0.8,
-                                opacity: 0.9,
-                                surface: surf,
-                                createdAt: Date.now()
-                            });
-                        }
-                        // Снежинка исчезает и возрождается сверху
-                        f.y = -10;
-                        f.x = Math.random() * W;
-                        return;
-                    }
-
+                    f.y += f.speed; f.x += f.drift;
                     if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
                     if (f.x > W + 10) f.x = -10;
                     if (f.x < -10) f.x = W + 10;
                 });
-
-                // Удаляем старые накопления (живут 15 секунд)
-                const now = Date.now();
-                piles = piles.filter(p => now - p.createdAt < 15000);
             }
 
             function loop() { draw(); update(); requestAnimationFrame(loop); }
             loop();
         })();
 
-        // ============== ПЛЕЕР С ПЛЕЙЛИСТОМ ==============
+        // ============== ПЛЕЕР ==============
         const PLAYLIST = [
             { title: "cachalot", artist: "ONDA ANDAR", src: "/cachalot.mp3", art: "/cachalot.jpg" },
             { title: "The Christmas Hit Collection", artist: "Wham!", src: "/last_christmas.mp3", art: "/last_christmas.jpg" }
